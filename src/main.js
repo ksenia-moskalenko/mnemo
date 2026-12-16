@@ -1,0 +1,259 @@
+import { setSound, setPan } from './sound.js'
+import './dialogs.js'
+
+const $ = (selector) => document.querySelector(selector)
+const clamp = (n) => Math.max(0, Math.min(1, n))
+const lerp = (a, b, t) => a + (b - a) * t
+const smooth = (t) => t * t * (3 - 2 * t)
+const range = (a, b, t) => smooth(clamp((t - a) / (b - a)))
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const narrow = matchMedia('(max-aspect-ratio: 11/10)')
+const intro = $('.first'),
+  device = $('#device'),
+  world = $('#world')
+const features = [...document.querySelectorAll('.feature')]
+const steps = [...document.querySelectorAll('#steps a')]
+const point = $('#point'),
+  order = $('#order'),
+  sound = $('#sound')
+let W, H, topProduct, yAlways, roomsEnd, deviceWidth, compact
+let scene,
+  loading,
+  playing = false,
+  active = false,
+  extraTurn = false
+let frame = 0,
+  selected = 0,
+  pointerX = 0,
+  pointerY = 0
+function visible(el, opacity, clickable = false) {
+  el.style.opacity = opacity.toFixed(3)
+  if (clickable) {
+    const disabled = opacity < 0.55
+    if (el.inert !== disabled) el.inert = disabled
+    el.style.pointerEvents = disabled ? 'none' : 'auto'
+  }
+}
+function measure() {
+  W = intro.clientWidth
+  H = intro.clientHeight
+  compact = narrow.matches
+  deviceWidth = device.offsetWidth
+  topProduct = $('#product').offsetTop
+  yAlways = $('#always').offsetTop
+  roomsEnd = $('#questions').offsetTop
+  update()
+}
+const destinations = {
+  start: () => 0,
+  immersion: () => H,
+  memory: () => H * 2.32,
+  button: () => topProduct + H * 0.15,
+  screen: () => topProduct + H * 1.12,
+  back: () => topProduct + H * 2.2,
+  delivery: () => $('#questions').offsetTop,
+}
+let scrollFrame = 0
+function stopScroll() {
+  cancelAnimationFrame(scrollFrame)
+}
+function go(name, instant = false) {
+  const target = document.getElementById(name)
+  if (name === 'delivery') target.open = true
+  const y = Object.hasOwn(destinations, name) ? destinations[name]() : target?.offsetTop
+  if (y == null) return
+  stopScroll()
+  const initial = scrollY
+  const distance = Math.min(y, document.documentElement.scrollHeight - innerHeight) - initial
+  if (instant || motion.matches) return scrollTo(0, y)
+  const start = performance.now()
+  const duration = Math.min(1500, 650 + (Math.abs(distance) / H) * 225)
+  function move(now) {
+    const f = clamp((now - start) / duration)
+    scrollTo(0, initial + distance * smooth(f))
+    if (f < 1) scrollFrame = requestAnimationFrame(move)
+  }
+  scrollFrame = requestAnimationFrame(move)
+}
+document.addEventListener('click', (event) => {
+  const a = event.target.closest('a[href^="#"]')
+  if (!a || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  go(a.hash.slice(1))
+})
+for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+  addEventListener(event, stopScroll, { passive: true })
+}
+$('#display').onclick = () => go('memory')
+point.onclick = () => (selected === 2 ? toggleHinge() : go(['screen', 'back'][selected]))
+function toggleHinge() {
+  extraTurn = !extraTurn
+  $('#hinge').firstChild.nodeValue = extraTurn ? 'Вернуть экран ' : 'Повернуть экран '
+  scene?.turn(extraTurn, motion.matches)
+  if (!scene) schedule()
+}
+$('#hinge').onclick = toggleHinge
+function toggleAudio(on) {
+  try {
+    setSound(on)
+    playing = on
+    sound.setAttribute('aria-pressed', on)
+    $('#sound span').textContent = on ? 'Выключить звук' : 'Включить звук'
+  } catch {
+    $('#sound span').textContent = 'Звук недоступен'
+  }
+}
+sound.onclick = () => toggleAudio(!playing)
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && active && !$('dialog[open]')) go('about')
+  if (!active || !e.key.startsWith('Arrow')) return
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft')
+    aim(pointerX + (e.key === 'ArrowRight' ? 0.25 : -0.25), pointerY)
+})
+function aim(x, y) {
+  pointerX = Math.max(-1, Math.min(x, 1))
+  pointerY = Math.max(-1, Math.min(y, 1))
+  scene?.look(pointerX, pointerY)
+  if (!scene) {
+    world.style.setProperty('--aim', 44 + pointerX * 14 + '%')
+    world.style.setProperty('--tilt', 60 + pointerY * 26 + '%')
+  }
+  if (playing) setPan(pointerX)
+}
+world.onpointermove = (e) => {
+  if (active) aim((e.clientX / W) * 2 - 1, (e.clientY / H) * 2 - 1)
+}
+world.onpointerleave = () => aim(0, 0)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && playing) toggleAudio(false)
+})
+
+function entrance(p) {
+  const touch = range(0.01, 0.86, p)
+  const enter = range(1.22, 2.12, p)
+  const hand = range(0.46, 0.99, p) * (1 - range(1.23, 1.63, p))
+  const heroTop = Math.max(0.389, 0.305 + (0.058 * W) / H)
+  const hold = Math.min(W * (compact ? 0.9 : 0.53), H * 0.96)
+  const initialWidth = compact ? Math.min(deviceWidth, H * (W / H >= 0.7 ? 0.63 : 0.48)) : deviceWidth
+  const full = Math.max(W / 0.7323, H / 0.5085) * 1.1
+  const w = lerp(lerp(initialWidth, hold, touch), full, enter)
+  const x = W * 0.5 - w * lerp(0.5, compact ? 0.463 : 0.4185, enter)
+  const heroY = compact ? (W / H >= 0.7 ? 0.594 * H : 0.635 * H) - initialWidth * 0.334 : heroTop * H
+  const y = lerp(
+    lerp(heroY, H * (compact ? 0.485 : 0.522) - hold * 0.334, touch),
+    H * 0.5 - w * 0.345 - (w * 0.5085 - H) * 0.14,
+    enter,
+  )
+  device.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + w / deviceWidth + ')'
+  visible($('#headline'), 1 - range(0, 0.46, p))
+  $('#headline').style.transform = 'translateY(' + -touch * H * 0.17 + 'px)'
+  visible($('.more'), 1 - range(0, 0.24, p), true)
+  visible($('#tap'), range(0.66, 1, p) * (1 - range(1.23, 1.46, p)), true)
+  visible($('#hand'), hand)
+  $('#hand').style.transform =
+    'translate(' + (1 - hand) * 38 + '%,' + (1 - hand) * 65 + '%) rotate(' + (1 - hand) * 13 + 'deg)'
+  visible($('.touch'), range(0.78, 0.98, p) * (1 - range(1.24, 1.46, p)))
+  visible(device, 1 - range(2.065, 2.16, p), true)
+  device.style.visibility = p > 2.17 ? 'hidden' : ''
+  const depth = range(1.96, 2.12, p) * (1 - range(3.03, 3.5, p))
+  visible(world, depth)
+  world.style.pointerEvents = depth > 0.85 ? 'auto' : 'none'
+  world.style.transform = 'scale(' + (1 - 0.1 * (1 - enter) + 0.17 * range(3.05, 3.5, p)) + ')'
+  const controls = range(2.02, 2.2, p) * (1 - range(3, 3.24, p))
+  visible($('#controls'), controls)
+  active = controls > 0.52
+  $('#controls').inert = !active
+  if (playing && !active) toggleAudio(false)
+  if (!active && (pointerX || pointerY)) aim(0, 0)
+  return depth > 0
+}
+function product(p) {
+  let a = range(0.33, 0.98, p),
+    b = range(1.29, 1.9, p)
+  if (motion.matches) {
+    a = Math.round(a)
+    b = Math.round(b)
+  }
+  const weight = [1 - a, a - b, b]
+  selected = weight.indexOf(Math.max(...weight))
+  features.forEach((el, i) => {
+    const strength = range(0.24, 0.9, weight[i])
+    visible(el, strength, true)
+    el.style.transform = 'translateY(' + (1 - strength) * 16 + 'px)'
+    if (selected === i) steps[i].setAttribute('aria-current', 'step')
+    else steps[i].removeAttribute('aria-current')
+  })
+  if (selected !== 2 && extraTurn) toggleHinge()
+  point.setAttribute('aria-label', ['Показать экран', 'Показать заднюю часть', 'Повернуть экран'][selected])
+  visible(point, range(0.76, 0.98, weight[selected]), true)
+  visible(order, range(0.74, 1, b), true)
+  visible($('#steps'), 1 - range(0.36, 0.7, b), true)
+  if (!scene) {
+    const backup = $('.backup')
+    const idx = extraTurn ? 3 : selected
+    const url = './assets/pose-' + idx + '.webp'
+    if (backup.getAttribute('src') !== url) backup.src = url
+    const width = compact ? Math.min(W * 0.98, H * 0.6) : Math.min(0.6 * W, 1.02 * H)
+    const x = (compact ? 0.5 : [0.455, 0.547, 0.434][selected]) * W
+    const y = (compact ? 0.393 : 0.525) * H
+    backup.style.width = width + 'px'
+    backup.style.left = x + 'px'
+    backup.style.top = y + 'px'
+    point.style.left = x + width * [0.34, -0.3, 0.292, -0.015][idx] + 'px'
+    point.style.top = y + width * [-0.285, 0.025, -0.025, -0.007][idx] + 'px'
+  }
+  return { a, b, opening: motion.matches ? b : range(1.89, 2.16, p), selected, W, H, compact }
+}
+function update() {
+  frame = 0
+  const y = scrollY,
+    p = clamp(y / (3.5 * H)) * 3.5
+  const part = (y - topProduct) / H
+  const inWorld = entrance(p)
+  const raised = range(-1, 0, part)
+  const darken = range(0.03, 0.79, p) * (1 - range(3.18, 3.88, y / H))
+  const glow = Math.max(0, 1 - darken - raised + range(-1, 0.05, (y - roomsEnd) / H))
+  visible($('#aura'), glow)
+  $('#aura img').style.animationPlayState = glow > 0 ? 'running' : 'paused'
+  visible($('header'), 1 - range(1.43, 1.98, p) + range(3.16, 3.5, p))
+  $('header').inert = p > 1.7 && p < 3.34
+  const basketMode = (part > -0.45 && y < roomsEnd - 0.3 * H) || !!$('#basket span').textContent
+  $('#basket').hidden = !basketMode
+  $('.actions a').hidden = basketMode && !$('#basket span').textContent
+  const memory = range(-0.8, 0.13, (y - yAlways) / H)
+  $('.crt').style.setProperty('--light', 0.35 + memory * 0.81)
+  $('.crt').style.setProperty('--zoom', 1.15 - 0.13 * memory)
+  const pose = product(part)
+  if (!loading && (y > 0.12 * H || document.readyState === 'complete')) init3d()
+  scene?.update(inWorld, part > -1 && part < 3.42, pose, motion.matches)
+}
+function init3d() {
+  if (loading) return
+  loading = true
+  import('../assets/three.min.js')
+    .then((module) => module.createScene(world, $('#viewer'), point))
+    .then((app) => {
+      scene = app
+      scene.look(pointerX, pointerY)
+      update()
+    })
+    .catch((error) => {
+      console.warn('Сцена в режиме без WebGL', error)
+      world.classList.add('fallback')
+      import('./snow.js').then((m) => m.snow(world, motion))
+    })
+}
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(update)
+}
+addEventListener('scroll', schedule, { passive: true })
+addEventListener('cartchange', schedule)
+addEventListener('resize', measure)
+addEventListener('hashchange', () => go(location.hash.slice(1)))
+motion.addEventListener('change', measure)
+measure()
+addEventListener('load', () => {
+  measure()
+  if (location.hash) go(location.hash.slice(1), true)
+  init3d()
+})

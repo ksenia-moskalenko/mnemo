@@ -1,47 +1,193 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мнемо</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script><style>
-*{box-sizing:border-box}html,body{margin:0;background:#0A0B0E;color:#f5f5f5;font-family:Arial,sans-serif}header{position:fixed;z-index:5;top:0;left:0;width:100%;padding:2.1vw 3.6vw;display:flex;align-items:center;justify-content:space-between;font-size:12px}header strong{font-size:clamp(20px,2.4vw,36px);font-weight:500;letter-spacing:-.06em}nav{display:flex;gap:6vw}header a{color:inherit;text-decoration:none}.more{background:#000;border-radius:40px;padding:9px 16px}.story{height:420vh;position:relative}.stage{position:sticky;top:0;height:100svh;overflow:hidden}model-viewer{position:absolute;inset:8% 12% 9%;width:76%;height:83%;--poster-color:transparent;pointer-events:none}.note{position:absolute;width:21%;opacity:0;pointer-events:none;will-change:opacity,transform}.note h2{font-size:clamp(17px,2.2vw,34px);font-weight:400;letter-spacing:-.045em;margin:0 0 10px}.note p{font-size:clamp(11px,1.05vw,16px);line-height:1.2;margin:0;max-width:260px}.a{left:74%;top:17%}.b{left:37%;top:77%}.c{left:72%;top:38%}.dot{position:absolute;width:34px;height:34px;border:1px solid #d5e0ff;border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none}.dot:before,.dot:after{content:"";position:absolute;border-radius:50%;inset:4px;border:1px solid #d5e0ff}.dot:after{inset:11px;background:#d5e0ff;border:0;box-shadow:0 0 12px #a9bcff}.pulse{position:absolute;inset:-1px;border:1px solid #d5e0ff;border-radius:50%;animation:pulse 2s ease-out infinite}@keyframes pulse{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.65);opacity:0}}.error{position:absolute;bottom:5%;left:5%}.error[hidden]{display:none}@media(max-width:700px){header{padding:18px}nav{gap:12px;font-size:10px}.more{display:none}model-viewer{inset:10% 0 20%;width:100%;height:70%}.note{left:8%;top:77%;width:84%}.note p{max-width:320px}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
- .memory{height:520vh;position:relative}.memory-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0A0B0E}.portal{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity}.portal model-viewer{inset:8% 12% 9%;width:76%;height:83%}.world{position:absolute;inset:0;opacity:0;perspective:850px;overflow:hidden;pointer-events:none}.world canvas{width:100%;height:100%;display:block}.hand{position:absolute;width:clamp(90px,18vw,220px);left:50%;top:50%;z-index:3;opacity:0;pointer-events:none;transform-origin:15% 12%}.ripple{position:absolute;left:50%;top:50%;width:70px;height:70px;border:1px solid #d5e0ff;border-radius:50%;opacity:0;pointer-events:none}.hint{position:absolute;bottom:8%;width:100%;text-align:center;font-size:12px;letter-spacing:.08em;opacity:0;pointer-events:none}.memory-stage .veil{position:absolute;inset:0;background:#0A0B0E;opacity:0;pointer-events:none}
-header{z-index:10}header nav{gap:6.5vw}header .more{display:none}.hero{height:100svh;min-height:440px;position:relative;overflow:hidden;isolation:isolate;background:#0a0b0e;display:flex;flex-direction:column;align-items:center;padding:clamp(65px,10vh,105px) 20px 5vh}.hero-rays{position:absolute;inset:-40%;z-index:-2;pointer-events:none;background:conic-gradient(from 6deg at 50% 50%,#0a0b0e 0deg,#353447 12deg,#0a0b0e 19deg,#0a0b0e 30deg,#413746 42deg,#111119 49deg,#090a0d 74deg,#25283b 84deg,#090a0d 94deg,#0b0b0e 116deg,#38344b 129deg,#0a0b0e 141deg,#0a0b0e 180deg,#38324c 207deg,#0a0b0e 221deg,#0a0b0e 256deg,#36303d 274deg,#0a0b0e 284deg,#0a0b0e 318deg,#303848 334deg,#0a0b0e 348deg);filter:blur(19px);animation:hero-flow 19s ease-in-out infinite alternate;opacity:.85}.hero-rays:after{content:"";position:absolute;inset:0;background:conic-gradient(from 25deg,transparent 0deg,#aeb8db22 12deg,transparent 24deg,transparent 83deg,#9381bd33 93deg,transparent 105deg,transparent 200deg,#a99ac933 220deg,transparent 234deg,transparent 300deg,#a9b5d422 320deg,transparent 340deg);animation:hero-flow 13s ease-in-out infinite alternate-reverse;filter:blur(10px)}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 52%,transparent 12%,#090a0d22 54%,#090a0dbb 100%);pointer-events:none}@keyframes hero-flow{0%{transform:rotate(-8deg) scale(1.02)}50%{transform:rotate(5deg) scale(1.16)}100%{transform:rotate(-2deg) scale(1.05)}}.hero h1{font-size:clamp(23px,3.55vw,58px);font-weight:300;line-height:1.04;letter-spacing:-.045em;text-align:center;margin:0;z-index:1}.hero-object{position:relative;width:min(92vw,1450px);flex:1;min-height:0;margin:0 auto}.hero-object model-viewer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero-cta{flex:none;display:inline-flex;align-items:center;gap:16px;background:#fff;color:#111;text-decoration:none;padding:9px 16px;border-radius:100px;font-size:clamp(14px,1.4vw,20px);line-height:1.1;transition:background .2s,transform .2s}.hero-cta:hover{background:#e5e8f3;transform:translateY(-2px)}html{scroll-behavior:smooth}@media(max-width:700px){.hero{padding-top:17vh;padding-bottom:9vh}.hero h1{font-size:clamp(21px,5.1vw,36px)}.hero-object{width:100%}header nav{gap:12px}}@media(prefers-reduced-motion:reduce){.hero-rays,.hero-rays:after{animation:none}html{scroll-behavior:auto}}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b0e">
+  <title>МНЕМО — цифровая фоторамка</title>
+  <meta name="description" content="Войдите в зимнее воспоминание. Узнайте, как устроена Мнемо — цифровая фоторамка, которая сохраняет пространство, движение и звук.">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
+  <link rel="preload" href="./assets/frame.svg" as="image">
+  <link rel="preload" href="./assets/night.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <div id="aura" aria-hidden="true"><img src="./assets/rays.webp" alt="" fetchpriority="high"></div>
+  <header>
+    <a href="#start" class="logo" aria-label="Мнемо, в начало">МНЕМО</a>
+    <nav aria-label="Разделы">
+      <a href="#immersion">погружение</a>
+      <a href="#about">о продукте</a>
+      <a href="#questions">вопросы</a>
+    </nav>
+    <div class="actions">
+      <a href="#contact">контакты</a>
+      <button id="basket" aria-haspopup="dialog" hidden>корзина<span></span></button>
+    </div>
+  </header>
+  <main>
+    <section id="start" aria-labelledby="headline">
+      <div class="stage first">
+        <h1 id="headline">Цифровая <br class="small">фоторамка, которая<br class="wide"> возвращает <br class="small">в&nbsp;воспоминание</h1>
+        <div id="device">
+          <img class="casing" src="./assets/frame.svg" alt="Светлая рамка Мнемо с металлической кнопкой справа" fetchpriority="high">
+          <button id="display" aria-label="Прикоснуться и войти в воспоминание">
+            <img src="./assets/night.webp" alt="Девушка под заснеженными ветвями в ночном саду" fetchpriority="high">
+          </button>
+          <span class="target touch" aria-hidden="true"></span>
+          <img id="hand" src="./assets/hand.webp" alt="" draggable="false">
+        </div>
+        <a class="pill more" href="#immersion">Подробнее <svg><use href="#arrow"/></svg></a>
+        <a id="tap" href="#memory">Коснитесь экрана</a>
+        <div id="world" role="img" aria-label="Зимняя ночь в саду. Между ветвями кружится снег."></div>
+        <div id="controls" inert>
+          <a class="leave" href="#about">Выйти <svg><use href="#arrow"/></svg></a>
+          <span class="guide"><span>Двигайте курсором</span><span>Ведите пальцем</span></span>
+          <button class="pill outline" id="sound" aria-pressed="false">
+            <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>
+            <span>Включить звук</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
-/* Gros Ventre — Dimitri Antonov / Blue Curve Designstudio, 2025. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ */
-@font-face{font-family:"Gros Ventre";src:url("./Gros-Ventre-Light.ttf") format("truetype");font-style:normal;font-weight:300;font-display:swap}
-@font-face{font-family:"Gros Ventre";src:url("./Gros-Ventre-Regular.ttf") format("truetype");font-style:normal;font-weight:400 500;font-display:swap}
-@font-face{font-family:"Gros Ventre";src:url("./Gros-Ventre-Semibold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
-html,body{font-family:"Gros Ventre",Arial,sans-serif}button,input,select,textarea{font-family:inherit}
+    <section class="page" id="about" aria-labelledby="what">
+      <div>
+        <h2 id="what">МНЕМО</h2>
+        <div class="columns">
+          <p>Цифровая фоторамка, которая позволяет заново переживать мгновения, запечатлённые на&nbsp;снимках.</p>
+          <div>
+            <p>В тот вечер снег шёл так тихо, что было слышно, как скрипят ветки. На&nbsp;фотографии осталась только тёмная аллея. А&nbsp;ведь вы помните и&nbsp;этот звук.</p>
+            <p>Коснитесь снимка. Ветки снова качнутся, снежинки полетят в&nbsp;лицо, а&nbsp;где-то за&nbsp;кадром послышатся шаги.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-.hero,.hero h1,.hero-cta,header,header strong,header nav,header a{font-weight:300;font-synthesis:none}
-
-.hero-object{margin-top:-1vh;margin-bottom:-1vh}.hero h1,.hero-cta{position:relative;z-index:2}
-
-.intro-screen{position:relative;isolation:isolate;overflow:hidden;background:#0a0b0e;min-height:100svh;display:flex;align-items:center;padding:12vh 1.85vw 8vh}
-.intro-screen .hero-rays{animation-delay:-7s}
-.intro-screen:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 52%,transparent 12%,#090a0d22 54%,#090a0dbb 100%);pointer-events:none}
-.intro-content{width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:5.1vw;align-items:start;position:relative;transform:translateY(2vh)}
-.intro-title{grid-column:1/-1;font-size:clamp(38px,4.7vw,80px);font-weight:300;line-height:1;letter-spacing:-.045em;margin:0 0 2.8vh}
-.intro-content p{font-size:clamp(17px,1.9vw,32px);line-height:1.08;letter-spacing:-.025em;font-weight:300;margin:0}
-.intro-content p+p{margin-top:3.2vh}
-@media(max-width:700px){.intro-screen{padding:110px 6vw 65px}.intro-content{grid-template-columns:1fr;gap:22px;transform:none}.intro-title{margin:0}.intro-content p{font-size:20px;line-height:1.22}.intro-content p+p{margin-top:22px}}
-</style></head><body><header><strong>МНЕМО</strong><nav><a href="#about">о продукте</a><a href="#principle">принцип работы</a><span>корзина</span></nav><a class="more" href="#principle">Подробнее →</a></header><section class="hero" id="home"><div class="hero-rays" aria-hidden="true"></div><h1>ВХОД В ВОСПОМИНАНИЕ<br>НАЧИНАЕТСЯ ЗДЕСЬ</h1><div class="hero-object"><model-viewer src="./mnemo.glb" alt="Фоторамка Мнемо" camera-orbit="0deg 90deg auto" field-of-view="26deg" exposure="1.1" shadow-intensity="0" interaction-prompt="none" loading="eager"></model-viewer></div><a class="hero-cta" href="#about">Подробнее <span aria-hidden="true">→</span></a></section><section class="intro-screen" id="about"><div class="hero-rays" aria-hidden="true"></div><div class="intro-content"><h2 class="intro-title">МНЕМО</h2><div><p>цифровая фоторамка, которая позволяет не просто сохранять фотографии, а заново переживать запечатлённые на них мгновения.</p></div><div><p>обычно фотография позволяет лишь увидеть то, что осталось позади. мнемо стирает границу между изображением и воспоминанием.</p><p>одно прикосновение — и неподвижный снимок превращается в пространство, которое можно пережить снова.</p></div></div></section><section class="memory" id="memory"><div class="memory-stage"><div class="portal"><model-viewer id="portalModel" src="./mnemo.glb" alt="Фоторамка" camera-orbit="0deg 90deg auto" field-of-view="35deg" interaction-prompt="none" exposure="1.1"></model-viewer></div><div class="world" id="world"></div><svg class="hand" viewBox="0 0 160 210" aria-hidden="true"><path d="M66 207 L44 160 Q33 140 22 127 Q14 115 24 110 Q34 106 48 124 L48 24 Q48 8 59 8 Q70 8 70 24 L70 88 Q77 76 86 83 L91 96 Q100 86 110 96 L115 109 Q127 101 135 113 L140 143 Q143 164 126 190 L121 207Z" fill="#b9a79c" stroke="#e0cfc3" stroke-width="1.2"/></svg><div class="ripple"></div><div class="veil"></div><div class="hint">Двигайте мышью, чтобы осмотреться</div></div></section><main class="story" id="product"><div class="stage"><model-viewer id="model" src="./mnemo.glb" alt="Фоторамка Мнемо" camera-orbit="0deg 90deg auto" field-of-view="34deg" exposure="1.1" shadow-intensity="0" interaction-prompt="none" loading="eager" interpolation-decay="0"></model-viewer><div class="note a"><h2>Кнопка фиксации</h2><p>Одно нажатие сохраняет момент вместе с его звуками, движением и атмосферой.</p></div><div class="note b"><h2>Сенсорный экран</h2><p>В обычном состоянии отображает сохранённую фотографию. При прикосновении открывает доступ к пространству внутри неё.</p></div><div class="note c"><h2>Лазерный сканер</h2><p>Сканирует окружающее пространство, фиксируя его глубину, форму объектов и их расположение. Позволяет воссоздать объёмную сцену воспоминания.</p></div><div class="dot"><i class="pulse"></i></div><div class="dot"><i class="pulse"></i></div><div class="dot"><i class="pulse"></i></div><div id="error" class="error" hidden>Не удалось загрузить модель.</div></div><div id="principle" style="position:absolute;top:210vh;left:0"></div></main><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-const section=document.querySelector('.memory'),stage=section.querySelector('.memory-stage'),portal=section.querySelector('.portal'),world=document.querySelector('#world'),hand=section.querySelector('.hand'),ripple=section.querySelector('.ripple'),hint=section.querySelector('.hint'),veil=section.querySelector('.veil');
-const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},ramp=(v,a,b)=>smooth((v-a)/(b-a));let p=0,tx=0,ty=0,cx=0,cy=0,drag=false,dx=0,dy=0,offset=0;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x080c16);const camera=new THREE.PerspectiveCamera(54,1,.05,100);camera.position.set(0,0,0);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;world.append(renderer.domElement);
-const resize=()=>{renderer.setSize(stage.clientWidth,stage.clientHeight);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix()};resize();addEventListener('resize',resize);
-let ready=false;const buffer=await fetch('./mnemo.glb').then(r=>r.arrayBuffer());const dv=new DataView(buffer),len=dv.getUint32(12,true),json=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,len))),img=json.images[0],bv=json.bufferViews[img.bufferView],blob=new Blob([new Uint8Array(buffer,28+len+(bv.byteOffset||0),bv.byteLength)],{type:img.mimeType});const bitmap=await createImageBitmap(blob);const aspect=bitmap.width/bitmap.height;
-const cv=document.createElement('canvas');cv.width=bitmap.width;cv.height=bitmap.height;const ctx=cv.getContext('2d');ctx.drawImage(bitmap,0,0);
-const layers=[];function layer(canvas,z){const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false}));mesh.position.z=-z;scene.add(mesh);layers.push({mesh,z});return mesh}
-function mask(polys){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.drawImage(cv,0,0);g.globalCompositeOperation='destination-in';g.beginPath();for(const poly of polys){poly.forEach(([x,y],i)=>i?g.lineTo(x*c.width,y*c.height):g.moveTo(x*c.width,y*c.height));g.closePath()}g.fill();return c}
-const branches=[[[.64,0],[.71,0],[.75,.20],[.79,.38],[.87,.58],[.99,.74],[1,.89],[.89,.81],[.80,.69],[.69,.49],[.63,.24]],[[0,.20],[.15,.22],[.30,.28],[.47,.36],[.60,.49],[.72,.60],[.87,.72],[1,.94],[1,1],[.89,.94],[.73,.79],[.58,.65],[.44,.50],[.29,.37],[.14,.28],[0,.25]],[[.91,0],[.97,0],[.96,.29],[.98,.49],[1,.55],[1,.75],[.92,.56],[.90,.33]]];
-const person=[[[.40,.61],[.44,.61],[.47,.65],[.48,.71],[.52,.76],[.54,.88],[.52,1],[.33,1],[.34,.83],[.37,.74],[.38,.67]]];
-const bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const bgc=bg.getContext('2d');bgc.drawImage(cv,0,0);const foreground=mask(branches),middle=mask(person);for(const cut of [foreground,middle]){bgc.globalCompositeOperation='destination-out';bgc.drawImage(cut,0,0)}bgc.globalCompositeOperation='destination-over';bgc.fillStyle='#080d17';bgc.fillRect(0,0,bg.width,bg.height);layer(bg,14);layer(middle,11);layer(foreground,8);
-function cover(){for(const {mesh,z} of layers){const h=2*z*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));const height=Math.max(h,h*camera.aspect/aspect)*1.24;mesh.scale.set(height*aspect,height,1)}}cover();addEventListener('resize',cover);
-const snow=new THREE.BufferGeometry(),pts=[];for(let i=0;i<260;i++)pts.push((Math.random()-.5)*25,(Math.random()-.5)*16,-2-Math.random()*8);snow.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));const flakes=new THREE.Points(snow,new THREE.PointsMaterial({color:0xc9d9ff,size:.045,transparent:true,opacity:.8}));scene.add(flakes);ready=true;
-stage.addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);if(drag){offset+=(e.clientX-dx)*.002;dx=e.clientX}});stage.addEventListener('pointerdown',e=>{drag=true;dx=e.clientX});addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointerleave',()=>{tx=ty=0;drag=false});
-let audio,windGain;const sound=document.createElement("button");sound.textContent="Включить звук";sound.style.cssText="position:absolute;right:5%;bottom:8%;z-index:6;border:1px solid #ffffff50;border-radius:30px;background:#0a0b0e88;color:white;padding:10px 16px;cursor:pointer;opacity:0;pointer-events:none";stage.append(sound);let muted=false;sound.onclick=async()=>{if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();const buf=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate),d=buf.getChannelData(0);let z=0;for(let i=0;i<d.length;i++){z=(z+.025*(Math.random()*2-1))/1.025;d[i]=z*5}const src=audio.createBufferSource();src.buffer=buf;src.loop=true;const filter=audio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=650;windGain=audio.createGain();windGain.gain.value=0;src.connect(filter).connect(windGain).connect(audio.destination);src.start();await audio.resume();muted=false}else{muted=!muted;if(muted)await audio.suspend();else await audio.resume()}sound.textContent=muted?"Включить звук":"Выключить звук"};function tick(){requestAnimationFrame(tick);let target=clamp(-section.getBoundingClientRect().top/Math.max(1,section.offsetHeight-stage.offsetHeight));p+=(target-p)*.12;let enter=ramp(p,.16,.35),exit=ramp(p,.72,.95),inside=enter*(1-exit);portal.style.transform='scale('+(1+inside*4.5)+')';portal.style.opacity=1-ramp(inside,.65,1);world.style.opacity=ramp(inside,.3,.85);sound.style.opacity=ramp(inside,.65,1);sound.style.pointerEvents=inside>.8?"auto":"none";hand.style.opacity=ramp(p,.015,.08)*(1-ramp(p,.14,.21));hand.style.transform='translate('+ (100-125*ramp(p,.015,.14))+'px,'+(130-150*ramp(p,.015,.14))+'px) rotate(-35deg)';ripple.style.opacity=ramp(p,.11,.14)*(1-ramp(p,.14,.23));ripple.style.transform='translate(-50%,-50%) scale('+(1+4*ramp(p,.12,.23))+')';hint.style.opacity=ramp(p,.36,.43)*(1-ramp(p,.65,.72));veil.style.opacity=.18*Math.sin(Math.PI*exit);cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;camera.position.set(cx*1.25, -cy*.65,inside*.45);camera.rotation.set(-cy*.12,Math.max(-.12,Math.min(.12,-cx*.12+offset)),0);const sp=snow.attributes.position;for(let i=0;i<sp.count;i++){let yy=sp.getY(i)-.025-(i%7)*.003;sp.setY(i,yy< -8?8:yy);let xx=sp.getX(i)+.009+Math.sin(performance.now()*.001+i)*.005;sp.setX(i,xx>12.5?-12.5:xx)}sp.needsUpdate=true;if(windGain&&audio){windGain.gain.setTargetAtTime(inside*.13,audio.currentTime,.25)}if(ready&&inside>.01)renderer.render(scene,camera)}tick();
-</script><script>
-const model=document.querySelector('#model'),story=document.querySelector('.story'),notes=[...document.querySelectorAll('.note')],dots=[...document.querySelectorAll('.dot')];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let p=0,t=0,mx=0,my=0,x=0,y=0,last=0;
-const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
-const keys=[[0,0,90,35],[.20,0,90,35],[.36,-28,83,31],[.52,-28,83,31],[.69,-115,85,32],[.84,-155,88,32],[1,-360,90,35]];
-function scroll(){t=clamp(-story.getBoundingClientRect().top/Math.max(1,story.offsetHeight-story.querySelector('.stage').offsetHeight))}addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*8;my=(e.clientY/innerHeight-.5)*5});document.addEventListener('pointerleave',()=>{mx=my=0});scroll();
-function frame(now){let dt=Math.min(50,now-(last||now));last=now;let k=1-Math.exp(-dt/110);p=reduced?t:p+(t-p)*k;x+=(mx-x)*k;y+=(my-y)*k;let i=0;while(i<keys.length-2&&p>keys[i+1][0])i++;let a=keys[i],b=keys[i+1],q=ease((p-a[0])/(b[0]-a[0])),v=a.slice(1).map((z,j)=>z+(b[j+1]-z)*q);if(model.loaded){model.cameraOrbit=(v[0]+(reduced?0:x))+'deg '+(v[1]+(reduced?0:y))+'deg auto';model.fieldOfView=v[2]+'deg';model.jumpCameraToGoal()}const ranges=[[0,.29],[.29,.62],[.62,.94]],positions=[[69,27],[36,53],[65,43]];ranges.forEach(([s,e],j)=>{let o=(j===0?1:ease((p-s)/.06))*ease((e-p)/.06);notes[j].style.opacity=o;notes[j].style.transform='translateY('+12*(1-o)+'px)';notes[j].setAttribute('aria-hidden',o<.1);dots[j].style.opacity=o;dots[j].style.left=(positions[j][0]+x*.12)+'%';dots[j].style.top=(positions[j][1]+y*.12)+'%'});requestAnimationFrame(frame)}requestAnimationFrame(frame);model.addEventListener('error',()=>document.querySelector('#error').hidden=false);
-</script></body></html>
+    <section id="product" aria-label="Устройство рамки">
+      <div class="stage model">
+        <div id="viewer" aria-label="Трёхмерная модель Мнемо" role="img">
+          <img class="backup" src="./assets/pose-0.webp" alt="" loading="lazy">
+        </div>
+        <div class="feature shutter">
+          <h2>Кнопка фиксации</h2>
+          <p>Одно нажатие сохраняет момент вместе с&nbsp;его звуками, движением и&nbsp;атмосферой.</p>
+        </div>
+        <div class="feature screen" inert>
+          <h2>Сенсорный экран</h2>
+          <p>В обычном режиме вы видите фотографию. Прикоснитесь к&nbsp;ней и&nbsp;проведите пальцем, чтобы осмотреться внутри кадра.</p>
+        </div>
+        <div class="feature swivel" inert>
+          <h2>Поворотная рамка</h2>
+          <p>Блок с&nbsp;кнопкой остаётся на&nbsp;месте. Поверните экран вокруг него, выберите угол и&nbsp;поставьте рамку на&nbsp;стол без отдельной подставки.</p>
+          <button id="hinge">Повернуть экран <svg><use href="#arrow"/></svg></button>
+        </div>
+        <button class="target" id="point" aria-label="Показать экран"></button>
+        <nav id="steps" aria-label="Ракурсы модели">
+          <a href="#button" aria-label="Кнопка фиксации" aria-current="step"></a>
+          <a href="#screen" aria-label="Сенсорный экран"></a>
+          <a href="#back" aria-label="Поворотная рамка"></a>
+        </nav>
+        <button class="pill" id="order" aria-haspopup="dialog" inert>Заказать <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="page" id="always" aria-labelledby="forever">
+      <div class="crt" aria-hidden="true"></div>
+      <div class="columns">
+        <div>
+          <h2 id="forever">Навсегда<br> с вами</h2>
+          <p>Пока в&nbsp;памяти тускнеют детали, в&nbsp;Мнемо с&nbsp;каждым возвращением они становятся ярче.</p>
+        </div>
+        <div class="details">
+          <h3>Портрет наоборот</h3>
+          <p>В романе Оскара Уайльда время оставляло следы на&nbsp;портрете Дориана Грея. В&nbsp;Мнемо происходит обратное. С&nbsp;годами в&nbsp;кадре проступает всё больше света.</p>
+          <h3>Память на звук</h3>
+          <p>Иногда знакомый голос помогает вспомнить целый вечер. Мнемо сохраняет и&nbsp;то, что осталось за&nbsp;кадром, вплоть до&nbsp;хруста снега под ногами.</p>
+          <a href="#memory" class="again">Вернуться в воспоминание <svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="rooms" class="page" aria-labelledby="interior">
+      <div>
+        <h2 id="interior">Как выглядит в комнате</h2>
+        <div class="gallery">
+          <button aria-haspopup="dialog"><img loading="lazy" src="./assets/room-1.webp" alt="В гостиной на стопке книг"></button>
+          <button aria-haspopup="dialog"><img loading="lazy" src="./assets/room-2.webp" alt="У окна в утреннем свете"></button>
+          <button aria-haspopup="dialog"><img loading="lazy" src="./assets/room-3.webp" alt="В спальне у ночника"></button>
+          <button aria-haspopup="dialog"><img loading="lazy" src="./assets/room-4.webp" alt="На деревянном комоде"></button>
+        </div>
+      </div>
+    </section>
+    <section id="questions" class="page" aria-labelledby="faq">
+      <h2 id="faq">Вопросы</h2>
+      <div class="answers">
+        <details open>
+          <summary>Как войти в воспоминание?</summary>
+          <p>Нажмите на снимок в рамке. Когда он займёт весь экран, двигайте курсором или ведите пальцем влево и вправо. Включите звук, чтобы услышать ветер и шаги по снегу.</p>
+        </details>
+        <details>
+          <summary>Как вернуться обратно?</summary>
+          <p>Прокрутите страницу вниз или нажмите «Выйти» в правом верхнем углу. Если вы за компьютером, можно нажать Esc. Звук плавно стихнет.</p>
+        </details>
+        <details>
+          <summary>Что сохраняет кнопка?</summary>
+          <p>По замыслу Мнемо одно нажатие объединяет фотографию, звуки и глубину сцены. В этой демонстрации можно исследовать одно воспоминание — зимний сад.</p>
+        </details>
+        <details>
+          <summary>Нужна ли подставка?</summary>
+          <p>Опорой служит боковой блок с кнопкой. Удерживайте его на месте и поверните часть с экраном. Попробовать это можно на <a href="#back">3D-модели</a>.</p>
+        </details>
+        <details id="delivery">
+          <summary>Можно ли заказать Мнемо?</summary>
+          <p>Мнемо — учебный концепт. Серийного выпуска пока нет, цена и сроки доставки ещё не определены. Можно <button class="text-link" data-cart>оставить запрос</button> по почте. Оплата не требуется.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <a class="wordmark" href="#start" aria-label="Мнемо, в начало">МНЕМО</a>
+    <div class="foot-grid">
+      <section>
+        <h3>Оставайтесь на связи</h3>
+        <p>Чтобы узнать о&nbsp;выходе Мнемо, укажите почту и&nbsp;отправьте письмо с&nbsp;запросом.</p>
+        <form id="subscribe">
+          <input type="email" name="email" required autocomplete="email" aria-label="Ваша электронная почта" placeholder="Ваша почта">
+          <button aria-label="Подготовить письмо"><svg><use href="#arrow"/></svg></button>
+        </form>
+        <p class="mail-note" role="status"></p>
+      </section>
+      <section><h3>Контакты</h3><a href="mailto:mnemo@bk.ru">mnemo@bk.ru</a></section>
+      <section><h3>Доставка и оплата</h3><a href="#delivery">Условия доставки, сроки и&nbsp;способы оплаты</a></section>
+    </div>
+    <div class="foot-grid bottom">
+      <a href="#start" class="up">Наверх <svg><use href="#arrow"/></svg></a>
+      <p>© Мнемо, 2026</p><p>Учебный проект</p>
+    </div>
+  </footer>
+  <dialog id="zoom" aria-label="Мнемо в интерьере">
+    <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <img alt="">
+    <div><button class="prev" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button><span aria-live="polite"></span><button class="next" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div>
+  </dialog>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <h2 id="cart-title">Корзина</h2>
+    <div class="item">
+      <div class="mini"><img src="./assets/frame.svg" alt=""><img src="./assets/night.webp" alt=""></div>
+      <div><h3>Мнемо</h3><p>Цифровая фоторамка</p>
+        <div class="qty"><button aria-label="Убрать одну рамку">−</button><output>1</output><button aria-label="Добавить одну рамку">+</button></div>
+      </div>
+    </div>
+    <p id="availability">Мнемо — учебный проект. Чтобы узнать о&nbsp;старте продаж, отправьте запрос по&nbsp;почте. Оплата не&nbsp;требуется.</p>
+    <a id="request" class="pill">Написать о заказе <svg><use href="#arrow"/></svg></a>
+    <p class="mail-note" role="status"></p>
+    <button class="text-link" id="add">Добавить Мнемо</button>
+  </dialog>
+</body>
+</html>

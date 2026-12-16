@@ -1,0 +1,15 @@
+{
+  "name": "mnemo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "build": "esbuild src/three.js --bundle --minify --format=esm --target=es2020 --outfile=assets/three.min.js"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
