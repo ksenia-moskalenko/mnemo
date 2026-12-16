@@ -122,7 +122,26 @@ header {
   align-items: start;
   line-height: 1.12;
   pointer-events: none;
-  text-shadow: 0 1px 7px #0007;
+  text-shadow: 0 1px 7px #0009;
+  isolation: isolate;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.4em;
+  z-index: -1;
+  background: linear-gradient(180deg, #08090cc7, #08090c66 68%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  mask-image: linear-gradient(black 54%, transparent);
+}
+header .actions {
+  white-space: nowrap;
+}
+header.docked::before {
+  opacity: 0.36;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 header a,
 header button {
@@ -144,34 +163,89 @@ header nav,
 #basket span {
   font-variant-numeric: tabular-nums;
 }
+/* Rotate in a square, then project it onto the viewport. The softer rays
+   under the moving layer keep the light continuous all the way to the edges. */
 #aura {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
   z-index: -1;
-  background: radial-gradient(ellipse, #0a0b0e, #171624 65%, #090a0c);
+  background: #090a0d;
+  --running: running;
+}
+#aura::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(./assets/rays.webp) center / 100% 100% no-repeat;
+  opacity: 0.46;
+}
+.rays {
+  position: absolute;
+  width: 100vmax;
+  height: 100vmax;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--fit-x, 1), var(--fit-y, 1));
+  mix-blend-mode: screen;
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--angle, 0deg));
+  transition: transform 900ms cubic-bezier(0.12, 0.6, 0.2, 1);
 }
 #aura img {
-  opacity: 0.73;
-  object-fit: fill;
-  width: 100%;
-  height: 100%;
-  animation: rays 8s ease-in-out infinite alternate;
-  transform: scale(1.04);
-  will-change: transform;
+  position: absolute;
+  width: 124%;
+  height: 124%;
+  max-width: none;
+  top: -12%;
+  left: -12%;
+  opacity: 0.78;
+  mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+  animation:
+    revolve 50s linear infinite,
+    pulse 5.6s ease-in-out infinite alternate;
+  animation-play-state: var(--running);
 }
-@keyframes rays {
+.glint {
+  position: absolute;
+  width: 65vmax;
+  height: 65vmax;
+  top: -32.5vmax;
+  left: -32.5vmax;
+  transform: translate(var(--light-x, 64vw), var(--light-y, 34vh));
+  transition:
+    transform 870ms cubic-bezier(0.12, 0.6, 0.2, 1),
+    opacity 0.65s ease-out;
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, #afa3ff42, #936acc20 38%, transparent 88%);
+  opacity: 0.32;
+}
+#aura.tracking .glint {
+  opacity: 1;
+}
+@keyframes revolve {
   from {
-    transform: scale(1.04) rotate(-1.5deg);
-    filter: brightness(0.92);
-  }
-  45% {
-    filter: brightness(1.21);
+    transform: rotate(0);
   }
   to {
-    transform: scale(1.19) rotate(1.4deg);
-    filter: brightness(1);
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  0% {
+    opacity: 0.51;
+    scale: 0.94;
+  }
+  58% {
+    opacity: 0.93;
+  }
+  100% {
+    opacity: 0.68;
+    scale: 1.13;
   }
 }
 .stage {
@@ -322,8 +396,7 @@ header nav,
 }
 .more,
 #order,
-#tap,
-#steps {
+#tap {
   position: absolute;
   left: 50%;
   bottom: max(3.4%, env(safe-area-inset-bottom));
@@ -445,6 +518,7 @@ footer {
   display: grid;
   grid-template-columns: 39.5% 39%;
   gap: 11.3%;
+  text-wrap: pretty;
   font-size: var(--copy);
 }
 .columns p + p {
@@ -462,8 +536,26 @@ footer {
   height: 340svh;
 }
 #viewer {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+#viewer.dragging {
+  cursor: grabbing;
+}
+#viewer:focus-visible {
+  outline-offset: -4px;
+}
+#viewer canvas {
   pointer-events: none;
 }
+#hinge svg {
+  transform: rotate(-90deg);
+}
+#hinge[aria-pressed='true'] svg {
+  transform: rotate(90deg);
+}
+
 .backup {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -517,25 +609,6 @@ footer {
   left: 68%;
   top: 25%;
 }
-#steps {
-  display: flex;
-  bottom: 4%;
-  transition: opacity 0.2s;
-}
-#steps a {
-  padding: 14px 4px;
-}
-#steps a:before {
-  content: '';
-  display: block;
-  background: #fff4;
-  width: clamp(28px, 3vw, 80px);
-  height: 2px;
-  transition: background-color 0.3s;
-}
-#steps a:is([aria-current], :hover):before {
-  background: white;
-}
 #always {
   min-height: 115svh;
   isolation: isolate;
@@ -575,18 +648,19 @@ footer {
     repeating-linear-gradient(0deg, #04050944 0 1px, transparent 1px 4px);
 }
 #always .columns {
-  grid-template-columns: 39% 30%;
-  gap: 21%;
+  grid-template-columns: 39% 35%;
+  gap: 19%;
   text-shadow: 0 2px 18px #000c;
 }
 #forever {
-  margin: 0 0 0.32em;
+  margin: 0 0 0.42em;
 }
 .details {
   font-size: var(--type);
-  margin-top: 10.8vw;
+  margin-top: 1.4vw;
+  line-height: 1.24;
 }
-.details p + h3 {
+.details div + div {
   margin-top: 1.4em;
 }
 #rooms h2 {
@@ -633,10 +707,10 @@ footer {
   transition: opacity 0.3s;
 }
 #questions {
-  grid-template-columns: 49% 1fr;
+  grid-template-columns: 44% 1fr;
   align-items: start;
   min-height: 103svh;
-  padding-top: 20svh;
+  padding-top: max(20svh, var(--header-height, 0px));
 }
 .answers {
   font-size: var(--copy);
@@ -683,7 +757,8 @@ footer {
   padding: 0;
   overflow: hidden;
   align-content: start;
-  padding-top: clamp(110px, 25svh, 24vw);
+  min-height: 100dvh;
+  padding-top: max(calc(var(--header-height, 8vw) + 3svh), calc(28.5svh - 1.95vw));
 }
 .wordmark {
   display: block;
@@ -692,8 +767,8 @@ footer {
   letter-spacing: 0.002em;
   font-weight: 400;
   line-height: 1;
-  margin-bottom: 1.1vw;
-  transform: scaleX(1.02);
+  margin-bottom: -0.65vw;
+  transform: translateX(1.15%) scaleX(1.023);
 }
 .foot-grid {
   display: grid;
@@ -740,7 +815,7 @@ footer {
   height: 1.25em;
 }
 .bottom {
-  margin: 13svh 0 0;
+  margin: 6svh 0 0;
   padding-bottom: var(--gut);
   align-self: end;
 }
@@ -865,8 +940,7 @@ dialog::backdrop {
     background: var(--ice);
   }
   .pill:hover svg,
-  .again:hover svg,
-  #hinge:hover svg {
+  .again:hover svg {
     transform: translateX(3px);
   }
   .gallery button:hover img {
@@ -896,7 +970,7 @@ dialog::backdrop {
   }
   header {
     padding: max(24px, env(safe-area-inset-top)) var(--gut);
-    grid-template-columns: 32% 42% auto;
+    grid-template-columns: 30% 40% 30%;
   }
   header nav {
     gap: 0.62em;
@@ -990,9 +1064,6 @@ dialog::backdrop {
     margin-top: 0.8em;
     padding: 0.3em 0;
   }
-  #steps {
-    bottom: 6%;
-  }
   #order {
     bottom: 4%;
   }
@@ -1031,11 +1102,10 @@ dialog::backdrop {
     font-size: max(16px, 0.76em);
   }
   footer {
-    padding-top: 22svh;
-    min-height: 100svh;
+    padding-top: max(calc(var(--header-height, 115px) + 2.5svh), 23svh);
   }
   .wordmark {
-    margin-bottom: 8svh;
+    margin-bottom: 6svh;
   }
   .foot-grid {
     grid-template-columns: 1fr 1fr;
@@ -1057,7 +1127,7 @@ dialog::backdrop {
     width: 48px;
   }
   .bottom {
-    margin-top: 8svh;
+    margin-top: 5svh;
     font-size: clamp(11px, 2.65vw, 16px);
     grid-template-columns: auto auto auto;
     justify-content: space-between;
@@ -1128,7 +1198,7 @@ dialog::backdrop {
     font-size: 2.32vw;
   }
   .details {
-    margin-top: 3em;
+    margin-top: 0;
   }
   #always,
   .page {
@@ -1158,6 +1228,59 @@ dialog::backdrop {
   }
   #hinge {
     margin-top: 0.3em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].enter:not(.gallery) {
+    animation: type-in 0.92s cubic-bezier(0.17, 0.75, 0.18, 1) both;
+  }
+  #about .columns > :nth-child(1).enter {
+    animation-delay: 90ms;
+  }
+  #about .columns > :nth-child(2).enter {
+    animation-delay: 175ms;
+  }
+  .gallery.enter button {
+    animation: drop-in 1.08s cubic-bezier(0.18, 0.77, 0.22, 1) backwards;
+  }
+  .gallery.enter button:nth-child(2) {
+    animation-delay: 115ms;
+  }
+  .gallery.enter button:nth-child(3) {
+    animation-delay: 230ms;
+  }
+  .gallery.enter button:nth-child(4) {
+    animation-delay: 345ms;
+  }
+  .gallery.enter button:focus-visible {
+    animation: none;
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-26%);
+    clip-path: inset(0 0 100% 0);
+  }
+  36% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0);
+  }
+}
+@keyframes type-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    clip-path: inset(0 0 95% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(-0.3em);
   }
 }
 @media (prefers-reduced-motion: reduce) {

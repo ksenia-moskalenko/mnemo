@@ -55,7 +55,6 @@ async function instrument(renderer, point) {
   scene.environmentIntensity = 0.55
   const root = new T.Group(),
     hinge = new T.Group()
-  hinge.position.x = axis
   root.add(hinge)
   scene.add(root)
   const shapes = object.children[0].children.slice()
@@ -64,7 +63,6 @@ async function instrument(renderer, point) {
     const name = part.name
     if (['Rear_housing', 'Rounded_bezel', 'Screen_gasket', 'Photograph'].includes(name)) {
       hinge.add(part)
-      part.position.x -= axis
     } else root.add(part)
     if (name === 'Photograph') {
       const map = part.material.map
@@ -97,10 +95,10 @@ async function instrument(renderer, point) {
   const camera = new T.PerspectiveCamera(24, 1, 0.01, 10)
   const anchors = [
     new T.Vector3(axis, 0.069, 0.001),
-    new T.Vector3(-0.079 - axis, -0.004, 0.017),
-    new T.Vector3(-0.087 - axis, 0.005, -0.0165),
+    new T.Vector3(-0.079, -0.004, 0.017),
+    new T.Vector3(-0.075, 0.048, -0.0165),
   ]
-  return function draw({ W, H, a, b, opening, selected, compact }, turn) {
+  return function draw({ W, H, a, b, yaw, selected, compact }, tilt) {
     const width = compact
       ? Math.min(0.84 * W, 0.51 * H)
       : Math.min(W * (0.512 + 0.044 * a - 0.062 * b), H * 0.865)
@@ -108,8 +106,10 @@ async function instrument(renderer, point) {
     const y = compact ? 0.395 : 0.526
     camera.position.z = 0.019 + (0.19965 * H) / width / (2 * Math.tan((camera.fov * Math.PI) / 360))
     camera.setViewOffset(W, H, W * (0.5 - x), H * (0.5 - y), W, H)
-    root.rotation.set(0.064 * a - 0.103 * b, 0.406 * a + (Math.PI - 0.406 - 0.56) * b, 0, 'YXZ')
-    hinge.rotation.y = opening * mix(0.34, -0.4, turn)
+    root.rotation.set(0.064 * a - 0.103 * b, yaw, 0, 'YXZ')
+    // Only the four display meshes pivot on the horizontal axis through the
+    // centre of the joint. The button and its support stay on the root.
+    hinge.rotation.x = -0.56 * tilt
     renderer.render(scene, camera)
     const spot = anchors[selected].clone()
     const parent = selected === 0 ? root : hinge
@@ -138,8 +138,7 @@ export async function createScene(world, viewer, point) {
     y = 0,
     tx = 0,
     ty = 0,
-    turn = 0,
-    desired = 0
+    tilt = 0
   let lastPose
   function schedule() {
     if (!raf && (inside || showcase) && !document.hidden) raf = requestAnimationFrame(tick)
@@ -168,13 +167,13 @@ export async function createScene(world, viewer, point) {
     } else {
       if (canvas.parentNode !== viewer) viewer.append(canvas)
       viewer.querySelector('.backup').hidden = true
-      const key = [size, pose.a, pose.b, pose.opening, desired].join('/')
-      if (key === lastPose && turn === desired) return
+      const key = [size, pose.yaw, pose.tilt].join('/')
+      if (key === lastPose && tilt === pose.tilt) return
       lastPose = key
-      turn = mix(turn, desired, reduced ? 1 : 1 - Math.exp(-dt * 5))
-      if (Math.abs(turn - desired) < 0.002) turn = desired
-      device(pose, turn)
-      if (turn !== desired) schedule()
+      tilt = mix(tilt, pose.tilt, reduced ? 1 : 1 - Math.exp(-dt * 7))
+      if (Math.abs(tilt - pose.tilt) < 0.002) tilt = pose.tilt
+      device(pose, tilt)
+      if (tilt !== pose.tilt) schedule()
     }
   }
   document.addEventListener('visibilitychange', schedule)
@@ -182,11 +181,6 @@ export async function createScene(world, viewer, point) {
     look(u, v) {
       tx = u
       ty = v
-      schedule()
-    },
-    turn(on, instant) {
-      desired = on ? 1 : 0
-      if (instant) turn = desired
       schedule()
     },
     update(inWorld, inModel, state, quiet) {

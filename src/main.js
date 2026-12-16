@@ -1,5 +1,6 @@
 import { setSound, setPan } from './sound.js'
 import './dialogs.js'
+import { decorate, measureLayout } from './effects.js'
 
 const $ = (selector) => document.querySelector(selector)
 const clamp = (n) => Math.max(0, Math.min(1, n))
@@ -12,7 +13,8 @@ const intro = $('.first'),
   device = $('#device'),
   world = $('#world')
 const features = [...document.querySelectorAll('.feature')]
-const steps = [...document.querySelectorAll('#steps a')]
+const viewer = $('#viewer'),
+  hinge = $('#hinge')
 const point = $('#point'),
   order = $('#order'),
   sound = $('#sound')
@@ -21,7 +23,8 @@ let scene,
   loading,
   playing = false,
   active = false,
-  extraTurn = false
+  tiltOverride = null,
+  tilted = false
 let frame = 0,
   selected = 0,
   pointerX = 0,
@@ -42,6 +45,7 @@ function measure() {
   topProduct = $('#product').offsetTop
   yAlways = $('#always').offsetTop
   roomsEnd = $('#questions').offsetTop
+  measureLayout(W, H)
   update()
 }
 const destinations = {
@@ -51,7 +55,7 @@ const destinations = {
   button: () => topProduct + H * 0.15,
   screen: () => topProduct + H * 1.12,
   back: () => topProduct + H * 2.2,
-  delivery: () => $('#questions').offsetTop,
+  delivery: () => $('#delivery').getBoundingClientRect().top + scrollY - H * 0.34,
 }
 let scrollFrame = 0
 function stopScroll() {
@@ -60,6 +64,10 @@ function stopScroll() {
 function go(name, instant = false) {
   const target = document.getElementById(name)
   if (name === 'delivery') target.open = true
+  if (['screen', 'button', 'back'].includes(name)) {
+    manualAngle = 0
+    tiltOverride = null
+  }
   const y = Object.hasOwn(destinations, name) ? destinations[name]() : target?.offsetTop
   if (y == null) return
   stopScroll()
@@ -87,12 +95,66 @@ for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
 $('#display').onclick = () => go('memory')
 point.onclick = () => (selected === 2 ? toggleHinge() : go(['screen', 'back'][selected]))
 function toggleHinge() {
-  extraTurn = !extraTurn
-  $('#hinge').firstChild.nodeValue = extraTurn ? 'Вернуть экран ' : 'Повернуть экран '
-  scene?.turn(extraTurn, motion.matches)
-  if (!scene) schedule()
+  tiltOverride = tilted ? 0 : 1
+  schedule()
 }
-$('#hinge').onclick = toggleHinge
+hinge.onclick = toggleHinge
+
+// The scroll position and a horizontal drag both drive the same turntable.
+// Vertical swipes stay with the browser. Moving on with the story gently
+// brings a manually turned model back to its authored angle.
+let manualAngle = 0,
+  lastY = 0,
+  drag = null,
+  nudgeFrame = 0
+function spin(delta) {
+  const next = manualAngle + delta
+  manualAngle = Math.atan2(Math.sin(next), Math.cos(next))
+  schedule()
+}
+function nudge(direction) {
+  cancelAnimationFrame(nudgeFrame)
+  if (motion.matches) return spin(0.47 * direction)
+  const start = performance.now()
+  let previous = 0
+  function step(time) {
+    const t = clamp((time - start) / 440)
+    const progress = 1 - (1 - t) ** 3
+    spin((progress - previous) * 0.47 * direction)
+    previous = progress
+    if (t < 1) nudgeFrame = requestAnimationFrame(step)
+  }
+  nudgeFrame = requestAnimationFrame(step)
+}
+viewer.onpointerdown = (e) => {
+  cancelAnimationFrame(nudgeFrame)
+  if (!e.isPrimary || e.button !== 0) return
+  viewer.setPointerCapture(e.pointerId)
+  viewer.classList.add('dragging')
+  drag = { id: e.pointerId, x: e.clientX, startX: e.clientX, moved: false }
+}
+viewer.onpointermove = (e) => {
+  if (!drag || drag.id !== e.pointerId) return
+  if (Math.abs(e.clientX - drag.startX) > 4) drag.moved = true
+  if (!drag.moved) return
+  spin(((e.clientX - drag.x) * Math.PI) / Math.min(W * 0.65, H * 0.93))
+  drag.x = e.clientX
+}
+viewer.onpointerup = (e) => {
+  if (!drag || drag.id !== e.pointerId) return
+  if (!drag.moved) nudge(e.clientX < W / 2 ? -1 : 1)
+}
+viewer.onlostpointercapture = (e) => {
+  if (drag?.id !== e.pointerId) return
+  drag = null
+  viewer.classList.remove('dragging')
+}
+viewer.onkeydown = (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault()
+    nudge(e.key === 'ArrowLeft' ? -1 : 1)
+  }
+}
 function toggleAudio(on) {
   try {
     setSound(on)
@@ -168,41 +230,54 @@ function entrance(p) {
   return depth > 0
 }
 function product(p) {
-  let a = range(0.33, 0.98, p),
-    b = range(1.29, 1.9, p)
-  if (motion.matches) {
-    a = Math.round(a)
-    b = Math.round(b)
+  // Slow down by the annotations, with no hard stops between views.
+  const scrollAngle = 0.43 * range(-0.06, 1.27, p) + 2.14 * range(1.15, 2.04, p)
+  const base = motion.matches ? (p < 0.67 ? 0 : p < 1.6 ? 0.43 : 2.57) : scrollAngle
+  const travel = Math.abs(scrollY - lastY) / H
+  if (!drag && travel > 0) {
+    cancelAnimationFrame(nudgeFrame)
+    manualAngle = Math.sign(manualAngle) * Math.max(0, Math.abs(manualAngle) - travel * 3.6)
   }
+  lastY = scrollY
+  if (p < -0.5 || p > 2.95) manualAngle = 0
+  const yaw = base + manualAngle
+  const angle = Math.acos(Math.cos(yaw))
+  const a = range(0.09, 0.39, angle),
+    b = range(0.91, 2.07, angle)
   const weight = [1 - a, a - b, b]
   selected = weight.indexOf(Math.max(...weight))
   features.forEach((el, i) => {
-    const strength = range(0.24, 0.9, weight[i])
+    const strength = range(0.48, 0.91, weight[i])
     visible(el, strength, true)
-    el.style.transform = 'translateY(' + (1 - strength) * 16 + 'px)'
-    if (selected === i) steps[i].setAttribute('aria-current', 'step')
-    else steps[i].removeAttribute('aria-current')
+    el.style.transform = 'translateY(' + (1 - strength) * 22 + 'px)'
   })
-  if (selected !== 2 && extraTurn) toggleHinge()
-  point.setAttribute('aria-label', ['Показать экран', 'Показать заднюю часть', 'Повернуть экран'][selected])
+  if (selected !== 2) tiltOverride = null
+  const autoTilt = manualAngle !== 0 ? range(2.05, 2.56, angle) : range(1.96, 2.19, p)
+  const tilt = b * (tiltOverride ?? (motion.matches ? Math.round(autoTilt) : autoTilt))
+  tilted = tilt >= 0.5
+  const label = tilted ? 'Выпрямить экран' : 'Наклонить экран'
+  if (hinge.firstChild.nodeValue !== label + ' ') {
+    hinge.firstChild.nodeValue = label + ' '
+  }
+  hinge.setAttribute('aria-pressed', String(tilted))
+  point.setAttribute('aria-label', ['Показать экран', 'Показать заднюю часть', label][selected])
   visible(point, range(0.76, 0.98, weight[selected]), true)
   visible(order, range(0.74, 1, b), true)
-  visible($('#steps'), 1 - range(0.36, 0.7, b), true)
   if (!scene) {
     const backup = $('.backup')
-    const idx = extraTurn ? 3 : selected
-    const url = './assets/pose-' + idx + '.webp'
+    const idx = tilted ? 3 : selected
+    const url = './assets/pose-' + idx + '.webp?v=2'
     if (backup.getAttribute('src') !== url) backup.src = url
     const width = compact ? Math.min(W * 0.98, H * 0.6) : Math.min(0.6 * W, 1.02 * H)
-    const x = (compact ? 0.5 : [0.455, 0.547, 0.434][selected]) * W
+    const x = (compact ? 0.5 : [0.455, 0.547, 0.409][selected]) * W
     const y = (compact ? 0.393 : 0.525) * H
     backup.style.width = width + 'px'
     backup.style.left = x + 'px'
     backup.style.top = y + 'px'
-    point.style.left = x + width * [0.34, -0.3, 0.292, -0.015][idx] + 'px'
-    point.style.top = y + width * [-0.285, 0.025, -0.025, -0.007][idx] + 'px'
+    point.style.left = x + width * [0.34, -0.3, 0.232, 0.185][idx] + 'px'
+    point.style.top = y + width * [-0.285, 0.025, -0.207, -0.137][idx] + 'px'
   }
-  return { a, b, opening: motion.matches ? b : range(1.89, 2.16, p), selected, W, H, compact }
+  return { a, b, yaw, tilt, selected, W, H, compact }
 }
 function update() {
   frame = 0
@@ -213,13 +288,9 @@ function update() {
   const raised = range(-1, 0, part)
   const darken = range(0.03, 0.79, p) * (1 - range(3.18, 3.88, y / H))
   const glow = Math.max(0, 1 - darken - raised + range(-1, 0.05, (y - roomsEnd) / H))
-  visible($('#aura'), glow)
-  $('#aura img').style.animationPlayState = glow > 0 ? 'running' : 'paused'
+  decorate(y, H, glow, part > -0.45)
   visible($('header'), 1 - range(1.43, 1.98, p) + range(3.16, 3.5, p))
   $('header').inert = p > 1.7 && p < 3.34
-  const basketMode = (part > -0.45 && y < roomsEnd - 0.3 * H) || !!$('#basket span').textContent
-  $('#basket').hidden = !basketMode
-  $('.actions a').hidden = basketMode && !$('#basket span').textContent
   const memory = range(-0.8, 0.13, (y - yAlways) / H)
   $('.crt').style.setProperty('--light', 0.35 + memory * 0.81)
   $('.crt').style.setProperty('--zoom', 1.15 - 0.13 * memory)
@@ -230,7 +301,7 @@ function update() {
 function init3d() {
   if (loading) return
   loading = true
-  import('../assets/three.min.js')
+  import('../assets/three.min.js?v=2')
     .then((module) => module.createScene(world, $('#viewer'), point))
     .then((app) => {
       scene = app
@@ -251,6 +322,8 @@ addEventListener('cartchange', schedule)
 addEventListener('resize', measure)
 addEventListener('hashchange', () => go(location.hash.slice(1)))
 motion.addEventListener('change', measure)
+const bounds = new ResizeObserver(measure)
+for (const el of [$('main'), $('header'), $('#about'), $('#questions')]) bounds.observe(el)
 measure()
 addEventListener('load', () => {
   measure()

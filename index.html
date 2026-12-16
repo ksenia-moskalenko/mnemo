@@ -10,15 +10,20 @@
   <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
   <link rel="preload" href="./assets/frame.svg" as="image">
   <link rel="preload" href="./assets/night.webp" as="image">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./src/main.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./src/main.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
   </svg>
-  <div id="aura" aria-hidden="true"><img src="./assets/rays.webp" alt="" fetchpriority="high"></div>
+  <div id="aura" aria-hidden="true">
+    <div class="rays"><div class="orbit">
+      <img src="./assets/rays.webp" alt="" fetchpriority="high">
+    </div></div>
+    <div class="glint"></div>
+  </div>
   <header>
     <a href="#start" class="logo" aria-label="Мнемо, в начало">МНЕМО</a>
     <nav aria-label="Разделы">
@@ -59,12 +64,12 @@
 
     <section class="page" id="about" aria-labelledby="what">
       <div>
-        <h2 id="what">МНЕМО</h2>
+        <h2 id="what" data-reveal>МНЕМО</h2>
         <div class="columns">
-          <p>Цифровая фоторамка, которая позволяет заново переживать мгновения, запечатлённые на&nbsp;снимках.</p>
-          <div>
-            <p>В тот вечер снег шёл так тихо, что было слышно, как скрипят ветки. На&nbsp;фотографии осталась только тёмная аллея. А&nbsp;ведь вы помните и&nbsp;этот звук.</p>
-            <p>Коснитесь снимка. Ветки снова качнутся, снежинки полетят в&nbsp;лицо, а&nbsp;где-то за&nbsp;кадром послышатся шаги.</p>
+          <p data-reveal>Мнемо — цифровая фоторамка, с&nbsp;которой можно снова оказаться внутри снимка, почувствовать, как на&nbsp;плечи ложится снег, и&nbsp;услышать за&nbsp;спиной знакомые шаги.</p>
+          <div data-reveal>
+            <p>Войти в&nbsp;воспоминание могут только те, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных снимок остаётся обычной фотографией.</p>
+            <p>Погружение длится ровно пять минут, и&nbsp;как только истекает последняя секунда, Мнемо возвращает вас в&nbsp;настоящее. Выйти раньше или задержаться дольше нельзя.</p>
           </div>
         </div>
       </div>
@@ -72,8 +77,8 @@
 
     <section id="product" aria-label="Устройство рамки">
       <div class="stage model">
-        <div id="viewer" aria-label="Трёхмерная модель Мнемо" role="img">
-          <img class="backup" src="./assets/pose-0.webp" alt="" loading="lazy">
+        <div id="viewer" role="group" tabindex="0" aria-label="Трёхмерная модель Мнемо. Перетащите влево или вправо либо используйте клавиши со стрелками." aria-keyshortcuts="ArrowLeft ArrowRight">
+          <img class="backup" src="./assets/pose-0.webp?v=2" alt="" loading="lazy">
         </div>
         <div class="feature shutter">
           <h2>Кнопка фиксации</h2>
@@ -84,39 +89,46 @@
           <p>В обычном режиме вы видите фотографию. Прикоснитесь к&nbsp;ней и&nbsp;проведите пальцем, чтобы осмотреться внутри кадра.</p>
         </div>
         <div class="feature swivel" inert>
-          <h2>Поворотная рамка</h2>
-          <p>Блок с&nbsp;кнопкой остаётся на&nbsp;месте. Поверните экран вокруг него, выберите угол и&nbsp;поставьте рамку на&nbsp;стол без отдельной подставки.</p>
-          <button id="hinge">Повернуть экран <svg><use href="#arrow"/></svg></button>
+          <h2>Наклон экрана</h2>
+          <p>Пока блок с&nbsp;кнопкой служит опорой, экран можно наклонять вперёд и&nbsp;назад, чтобы вам было удобно смотреть на&nbsp;снимок.</p>
+          <button id="hinge">Наклонить экран <svg><use href="#arrow"/></svg></button>
         </div>
         <button class="target" id="point" aria-label="Показать экран"></button>
-        <nav id="steps" aria-label="Ракурсы модели">
-          <a href="#button" aria-label="Кнопка фиксации" aria-current="step"></a>
-          <a href="#screen" aria-label="Сенсорный экран"></a>
-          <a href="#back" aria-label="Поворотная рамка"></a>
-        </nav>
         <button class="pill" id="order" aria-haspopup="dialog" inert>Заказать <svg><use href="#arrow"/></svg></button>
       </div>
     </section>
     <section class="page" id="always" aria-labelledby="forever">
       <div class="crt" aria-hidden="true"></div>
       <div class="columns">
-        <div>
+        <div class="memory-lead" data-reveal>
           <h2 id="forever">Навсегда<br> с вами</h2>
-          <p>Пока в&nbsp;памяти тускнеют детали, в&nbsp;Мнемо с&nbsp;каждым возвращением они становятся ярче.</p>
+          <p>С годами всё труднее вспомнить, во&nbsp;что вы были одеты в&nbsp;тот вечер и&nbsp;кто первым заметил снег, а&nbsp;в&nbsp;Мнемо с&nbsp;каждым возвращением эти детали становятся ярче.</p>
         </div>
         <div class="details">
-          <h3>Портрет наоборот</h3>
-          <p>В романе Оскара Уайльда время оставляло следы на&nbsp;портрете Дориана Грея. В&nbsp;Мнемо происходит обратное. С&nbsp;годами в&nbsp;кадре проступает всё больше света.</p>
-          <h3>Память на звук</h3>
-          <p>Иногда знакомый голос помогает вспомнить целый вечер. Мнемо сохраняет и&nbsp;то, что осталось за&nbsp;кадром, вплоть до&nbsp;хруста снега под ногами.</p>
+          <div data-reveal>
+            <h3>Портрет наоборот</h3>
+            <p>В романе Оскара Уайльда портрет Дориана Грея старел вместо своего героя, а&nbsp;у&nbsp;Мнемо время словно идёт вспять — чем дальше от&nbsp;нас тот вечер, тем яснее проступают лица на&nbsp;снимке.</p>
+          </div>
+          <div data-reveal>
+            <h3>Память на звук</h3>
+            <p>Стоит услышать, как кто-то за&nbsp;кадром зовёт вас по&nbsp;имени, и&nbsp;вы уже узнаёте голос по&nbsp;одной интонации, хотя давно забыли, о&nbsp;чём тогда говорили.</p>
+          </div>
+          <div data-reveal>
+            <h3>За границей кадра</h3>
+            <p>Если обернуться, можно увидеть того, кто держал камеру, и&nbsp;наконец узнать, почему за&nbsp;секунду до&nbsp;снимка все рассмеялись.</p>
+          </div>
+          <div data-reveal>
+            <h3>Один вечер на двоих</h3>
+            <p>Вы запомнили, как в свете фонаря закружился снег, а&nbsp;ваш друг — как вы ловили снежинки ладонью. Возвращаясь в&nbsp;один и&nbsp;тот&nbsp;же момент, каждый замечает своё.</p>
+          </div>
           <a href="#memory" class="again">Вернуться в воспоминание <svg><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
     <section id="rooms" class="page" aria-labelledby="interior">
       <div>
-        <h2 id="interior">Как выглядит в комнате</h2>
-        <div class="gallery">
+        <h2 id="interior" data-reveal>Как выглядит в комнате</h2>
+        <div class="gallery" data-reveal>
           <button aria-haspopup="dialog"><img loading="lazy" src="./assets/room-1.webp" alt="В гостиной на стопке книг"></button>
           <button aria-haspopup="dialog"><img loading="lazy" src="./assets/room-2.webp" alt="У окна в утреннем свете"></button>
           <button aria-haspopup="dialog"><img loading="lazy" src="./assets/room-3.webp" alt="В спальне у ночника"></button>
@@ -125,23 +137,27 @@
       </div>
     </section>
     <section id="questions" class="page" aria-labelledby="faq">
-      <h2 id="faq">Вопросы</h2>
+      <h2 id="faq" data-reveal>Вопросы</h2>
       <div class="answers">
         <details open>
-          <summary>Как войти в воспоминание?</summary>
-          <p>Нажмите на снимок в рамке. Когда он займёт весь экран, двигайте курсором или ведите пальцем влево и вправо. Включите звук, чтобы услышать ветер и шаги по снегу.</p>
+          <summary>Кто может войти в воспоминание?</summary>
+          <p>Только те, кто присутствовал при съёмке, в том числе человек за камерой. Даже если вы подарите рамку другу, который тогда был в другом месте, он сможет лишь посмотреть фотографию.</p>
         </details>
         <details>
-          <summary>Как вернуться обратно?</summary>
-          <p>Прокрутите страницу вниз или нажмите «Выйти» в правом верхнем углу. Если вы за компьютером, можно нажать Esc. Звук плавно стихнет.</p>
+          <summary>Можно ли вернуться раньше?</summary>
+          <p>В Мнемо вы проводите ровно пять минут, после чего рамка сама возвращает вас в настоящее. Прервать погружение или продлить его нельзя, но потом можно войти в тот же снимок снова.</p>
+        </details>
+        <details>
+          <summary>Как попробовать Мнемо на сайте?</summary>
+          <p>Откройте <a href="#memory">демонстрацию зимнего сада</a> и проведите пальцем по экрану или подвигайте мышью, чтобы осмотреться. Демонстрация доступна всем, и выйти из неё можно в любой момент по кнопке «Выйти», клавишей Esc или прокруткой вниз.</p>
         </details>
         <details>
           <summary>Что сохраняет кнопка?</summary>
-          <p>По замыслу Мнемо одно нажатие объединяет фотографию, звуки и глубину сцены. В этой демонстрации можно исследовать одно воспоминание — зимний сад.</p>
+          <p>Одно нажатие сохраняет картинку вместе со звуками и движением вокруг, так что при возвращении в сад вы снова услышите шаги за спиной и увидите падающий снег.</p>
         </details>
         <details>
           <summary>Нужна ли подставка?</summary>
-          <p>Опорой служит боковой блок с кнопкой. Удерживайте его на месте и поверните часть с экраном. Попробовать это можно на <a href="#back">3D-модели</a>.</p>
+          <p>Боковой блок с кнопкой служит опорой, пока вы наклоняете экран вперёд или назад. Попробуйте изменить угол на <a href="#back">3D-модели</a>.</p>
         </details>
         <details id="delivery">
           <summary>Можно ли заказать Мнемо?</summary>
@@ -177,7 +193,7 @@
   </dialog>
   <dialog id="cart" aria-labelledby="cart-title">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
-    <h2 id="cart-title">Корзина</h2>
+    <h2 id="cart-title">Ваш заказ</h2>
     <div class="item">
       <div class="mini"><img src="./assets/frame.svg" alt=""><img src="./assets/night.webp" alt=""></div>
       <div><h3>Мнемо</h3><p>Цифровая фоторамка</p>
