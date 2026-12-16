@@ -1,6 +1,7 @@
 import { setSound, setPan } from './sound.js'
-import './dialogs.js'
-import { decorate, measureLayout } from './effects.js'
+import './dialogs.js?v=3'
+import './story.js'
+import { decorate, measureLayout } from './effects.js?v=3'
 
 const $ = (selector) => document.querySelector(selector)
 const clamp = (n) => Math.max(0, Math.min(1, n))
@@ -18,7 +19,7 @@ const viewer = $('#viewer'),
 const point = $('#point'),
   order = $('#order'),
   sound = $('#sound')
-let W, H, topProduct, yAlways, roomsEnd, deviceWidth, compact
+let W, H, topProduct, roomsEnd, deviceWidth, compact
 let scene,
   loading,
   playing = false,
@@ -43,7 +44,6 @@ function measure() {
   compact = narrow.matches
   deviceWidth = device.offsetWidth
   topProduct = $('#product').offsetTop
-  yAlways = $('#always').offsetTop
   roomsEnd = $('#questions').offsetTop
   measureLayout(W, H)
   update()
@@ -291,9 +291,6 @@ function update() {
   decorate(y, H, glow, part > -0.45)
   visible($('header'), 1 - range(1.43, 1.98, p) + range(3.16, 3.5, p))
   $('header').inert = p > 1.7 && p < 3.34
-  const memory = range(-0.8, 0.13, (y - yAlways) / H)
-  $('.crt').style.setProperty('--light', 0.35 + memory * 0.81)
-  $('.crt').style.setProperty('--zoom', 1.15 - 0.13 * memory)
   const pose = product(part)
   if (!loading && (y > 0.12 * H || document.readyState === 'complete')) init3d()
   scene?.update(inWorld, part > -1 && part < 3.42, pose, motion.matches)

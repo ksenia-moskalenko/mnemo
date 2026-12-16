@@ -10,8 +10,8 @@
   <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
   <link rel="preload" href="./assets/frame.svg" as="image">
   <link rel="preload" href="./assets/night.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script type="module" src="./src/main.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./src/main.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -30,6 +30,7 @@
       <a href="#immersion">погружение</a>
       <a href="#about">о продукте</a>
       <a href="#questions">вопросы</a>
+      <a href="#button">инструкция</a>
     </nav>
     <div class="actions">
       <a href="#contact">контакты</a>
@@ -66,10 +67,10 @@
       <div>
         <h2 id="what" data-reveal>МНЕМО</h2>
         <div class="columns">
-          <p data-reveal>Мнемо — цифровая фоторамка, с&nbsp;которой можно снова оказаться внутри снимка, почувствовать, как на&nbsp;плечи ложится снег, и&nbsp;услышать за&nbsp;спиной знакомые шаги.</p>
-          <div data-reveal>
-            <p>Войти в&nbsp;воспоминание могут только те, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных снимок остаётся обычной фотографией.</p>
-            <p>Погружение длится ровно пять минут, и&nbsp;как только истекает последняя секунда, Мнемо возвращает вас в&nbsp;настоящее. Выйти раньше или задержаться дольше нельзя.</p>
+          <p data-type>Мнемо — цифровая фоторамка, с&nbsp;которой можно снова оказаться внутри снимка, почувствовать, как на&nbsp;плечи ложится снег, и&nbsp;услышать за&nbsp;спиной знакомые шаги.</p>
+          <div>
+            <p data-type>Войти в&nbsp;воспоминание могут только те, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных снимок остаётся обычной фотографией.</p>
+            <p data-type>Погружение длится ровно пять минут, и&nbsp;как только истекает последняя секунда, Мнемо возвращает вас в&nbsp;настоящее. Выйти раньше или задержаться дольше нельзя.</p>
           </div>
         </div>
       </div>
@@ -97,17 +98,19 @@
         <button class="pill" id="order" aria-haspopup="dialog" inert>Заказать <svg><use href="#arrow"/></svg></button>
       </div>
     </section>
-    <section class="page" id="always" aria-labelledby="forever">
-      <div class="crt" aria-hidden="true"></div>
-      <div class="columns">
-        <div class="memory-lead" data-reveal>
-          <h2 id="forever">Навсегда<br> с вами</h2>
-          <p>С годами всё труднее вспомнить, во&nbsp;что вы были одеты в&nbsp;тот вечер и&nbsp;кто первым заметил снег, а&nbsp;в&nbsp;Мнемо с&nbsp;каждым возвращением эти детали становятся ярче.</p>
+    <section id="always" aria-labelledby="forever">
+      <div class="memory-scene" aria-hidden="true">
+        <div class="negative"><canvas></canvas></div>
+      </div>
+      <div class="story">
+        <div class="memory-lead">
+          <h2 id="forever" data-reveal>Навсегда<br> с вами</h2>
+          <p data-reveal>С годами всё труднее вспомнить, во&nbsp;что вы были одеты в&nbsp;тот вечер и&nbsp;кто первым заметил снег, а&nbsp;в&nbsp;Мнемо с&nbsp;каждым возвращением эти детали становятся ярче.</p>
         </div>
         <div class="details">
           <div data-reveal>
             <h3>Портрет наоборот</h3>
-            <p>В романе Оскара Уайльда портрет Дориана Грея старел вместо своего героя, а&nbsp;у&nbsp;Мнемо время словно идёт вспять — чем дальше от&nbsp;нас тот вечер, тем яснее проступают лица на&nbsp;снимке.</p>
+            <p>В романе Оскара Уайльда портрет Дориана Грея старел вместо своего героя, а&nbsp;в&nbsp;Мнемо время словно идёт вспять — чем дальше от&nbsp;нас тот вечер, тем яснее проступают лица на&nbsp;снимке.</p>
           </div>
           <div data-reveal>
             <h3>Память на звук</h3>
@@ -119,7 +122,7 @@
           </div>
           <div data-reveal>
             <h3>Один вечер на двоих</h3>
-            <p>Вы запомнили, как в свете фонаря закружился снег, а&nbsp;ваш друг — как вы ловили снежинки ладонью. Возвращаясь в&nbsp;один и&nbsp;тот&nbsp;же момент, каждый замечает своё.</p>
+            <p>Вы запомнили, как в&nbsp;свете фонаря закружился снег, а&nbsp;ваш друг — как вы ловили снежинки ладонью. Возвращаясь в&nbsp;один и&nbsp;тот&nbsp;же момент, каждый замечает своё.</p>
           </div>
           <a href="#memory" class="again">Вернуться в воспоминание <svg><use href="#arrow"/></svg></a>
         </div>
@@ -171,9 +174,9 @@
     <div class="foot-grid">
       <section>
         <h3>Оставайтесь на связи</h3>
-        <p>Чтобы узнать о&nbsp;выходе Мнемо, укажите почту и&nbsp;отправьте письмо с&nbsp;запросом.</p>
+        <p>Оставьте почту, чтобы получать новости о&nbsp;Мнемо и&nbsp;старте продаж.</p>
         <form id="subscribe">
-          <input type="email" name="email" required autocomplete="email" aria-label="Ваша электронная почта" placeholder="Ваша почта">
+          <input type="email" name="email" required autocomplete="email" aria-label="Ваша электронная почта">
           <button aria-label="Подготовить письмо"><svg><use href="#arrow"/></svg></button>
         </form>
         <p class="mail-note" role="status"></p>
@@ -182,14 +185,14 @@
       <section><h3>Доставка и оплата</h3><a href="#delivery">Условия доставки, сроки и&nbsp;способы оплаты</a></section>
     </div>
     <div class="foot-grid bottom">
-      <a href="#start" class="up">Наверх <svg><use href="#arrow"/></svg></a>
       <p>© Мнемо, 2026</p><p>Учебный проект</p>
     </div>
   </footer>
   <dialog id="zoom" aria-label="Мнемо в интерьере">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <img alt="">
-    <div><button class="prev" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button><span aria-live="polite"></span><button class="next" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div>
+    <button class="prev" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button>
+    <button class="next" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button>
   </dialog>
   <dialog id="cart" aria-labelledby="cart-title">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>

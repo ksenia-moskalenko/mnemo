@@ -10,7 +10,6 @@ function showPhoto(n) {
   const photo = photos[current]
   $('#zoom img').src = photo.src
   $('#zoom img').alt = photo.alt
-  $('#zoom span').textContent = photo.alt + ' · ' + (current + 1) + ' / ' + photos.length
 }
 for (const modal of [cart, zoom]) {
   modal.querySelector('.close').onclick = () => modal.close()
