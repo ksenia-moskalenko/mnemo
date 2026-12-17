@@ -1,7 +1,7 @@
 import { setSound, setPan } from './sound.js'
 import './dialogs.js?v=5'
 import './story.js?v=4'
-import { decorate, measureLayout } from './effects.js?v=5'
+import { decorate, measureLayout } from './effects.js?v=6'
 
 const $ = (selector) => document.querySelector(selector)
 const clamp = (n) => Math.max(0, Math.min(1, n))
@@ -10,6 +10,7 @@ const smooth = (t) => t * t * (3 - 2 * t)
 const range = (a, b, t) => smooth(clamp((t - a) / (b - a)))
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const narrow = matchMedia('(max-aspect-ratio: 11/10)')
+const stackedFAQ = matchMedia('(max-width: 1000px), (max-aspect-ratio: 11/10)')
 const intro = $('.first'),
   description = $('#about'),
   device = $('#device'),
@@ -20,6 +21,11 @@ const viewer = $('#viewer'),
 const point = $('#point'),
   order = $('#order'),
   sound = $('#sound')
+const memory = $('#always')
+const pages = [...memory.querySelectorAll('.details > div')]
+const paging = [...memory.querySelectorAll('.paging button')]
+const guide = $('.guide')
+let chapter = -1, storyStart, storyStep
 let W, H, topAbout, topProduct, roomsEnd, deviceWidth, compact
 let scene,
   loading,
@@ -46,6 +52,10 @@ function measure() {
   deviceWidth = device.offsetWidth
   topAbout = description.offsetTop
   topProduct = $('#product').offsetTop
+  const extra = Math.max(0, $('.story').offsetHeight - H)
+  memory.style.setProperty('--overhang', extra + 'px')
+  storyStart = memory.offsetTop + extra
+  storyStep = (memory.offsetHeight - H - extra) / (pages.length - 1)
   roomsEnd = $('#questions').offsetTop
   measureLayout(W, H)
   update()
@@ -58,7 +68,9 @@ const destinations = {
   button: () => topProduct + H * 0.15,
   screen: () => topProduct + H * 1.12,
   back: () => topProduct + H * 2.2,
-  delivery: () => $('#delivery').getBoundingClientRect().top + scrollY - H * 0.34,
+  delivery: () => stackedFAQ.matches
+    ? $('#delivery summary').getBoundingClientRect().top + scrollY - Math.max($('header').offsetHeight, H * 0.18)
+    : $('#questions').offsetTop,
 }
 let scrollFrame = 0
 function stopScroll() {
@@ -72,7 +84,9 @@ function go(name, instant = false) {
     tiltOverride = null
   }
   const y = Object.hasOwn(destinations, name) ? destinations[name]() : target?.offsetTop
-  if (y == null) return
+  if (y != null) travelTo(y, instant)
+}
+function travelTo(y, instant = false) {
   stopScroll()
   const initial = scrollY
   const distance = Math.min(y, document.documentElement.scrollHeight - innerHeight) - initial
@@ -86,6 +100,40 @@ function go(name, instant = false) {
   }
   scrollFrame = requestAnimationFrame(move)
 }
+
+// The arrows and normal scrolling visit exactly the same four positions.
+function showChapter(y) {
+  const next = Math.max(0, Math.min(pages.length - 1, Math.round((y - storyStart) / storyStep)))
+  if (next === chapter) return
+  chapter = next
+  pages.forEach((page, i) => (page.inert = i !== chapter))
+  $('#current').textContent = String(chapter + 1).padStart(2, '0')
+  paging[0].setAttribute('aria-disabled', chapter === 0)
+  paging[1].setAttribute('aria-disabled', chapter === pages.length - 1)
+}
+paging.forEach((button, i) => {
+  button.onclick = () => {
+    if (button.getAttribute('aria-disabled') === 'true') return
+    travelTo(storyStart + storyStep * (chapter + (i ? 1 : -1)))
+  }
+})
+
+// The wide layout always has a selected answer; on phones each one folds away.
+for (const item of document.querySelectorAll('.answers details')) {
+  item.querySelector('summary').onclick = (event) => {
+    if (!stackedFAQ.matches && item.open) event.preventDefault()
+    if (!stackedFAQ.matches || item.open) return
+    // Closing a longer answer above the new one can put the question behind the menu.
+    requestAnimationFrame(() => {
+      const box = item.getBoundingClientRect()
+      const top = $('header').offsetHeight + 8
+      if (box.top < top || box.bottom > H) travelTo(scrollY + box.top - top)
+    })
+  }
+}
+stackedFAQ.addEventListener('change', () => {
+  if (!stackedFAQ.matches && !$('.answers [open]')) $('.answers details').open = true
+})
 document.addEventListener('click', (event) => {
   const a = event.target.closest('a[href^="#"]')
   if (!a || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -178,6 +226,7 @@ addEventListener('keydown', (e) => {
 function aim(x, y) {
   pointerX = Math.max(-1, Math.min(x, 1))
   pointerY = Math.max(-1, Math.min(y, 1))
+  guide.style.setProperty('--pan', 50 + pointerX * 42 + '%')
   scene?.look(pointerX, pointerY)
   if (!scene) {
     world.style.setProperty('--aim', 44 + pointerX * 14 + '%')
@@ -296,6 +345,7 @@ function update() {
   const darken = range(0.03, 0.79, p) * (1 - range(3.12, 3.56, y / H))
   const glow = Math.max(0, 1 - darken - raised + range(-1, 0.05, (y - roomsEnd) / H))
   decorate(y, H, glow)
+  showChapter(y)
   visible($('header'), 1 - range(1.43, 1.98, p) + range(3.16, 3.5, p))
   $('header').inert = p > 1.7 && p < 3.34
   const pose = product(part)
@@ -326,7 +376,7 @@ addEventListener('resize', measure)
 addEventListener('hashchange', () => go(location.hash.slice(1)))
 motion.addEventListener('change', measure)
 const bounds = new ResizeObserver(measure)
-for (const el of [$('main'), $('header'), description, $('#questions')]) bounds.observe(el)
+for (const el of [$('main'), $('header'), description, $('.story'), $('#questions')]) bounds.observe(el)
 measure()
 addEventListener('load', () => {
   measure()

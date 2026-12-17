@@ -2,6 +2,8 @@ const aura = document.querySelector('#aura')
 const header = document.querySelector('header')
 const footer = document.querySelector('footer')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const textSections = document.querySelectorAll('[data-clear-header]')
+let menuEdge
 let footerTop,
   angle = 0,
   lastX = 0,
@@ -13,6 +15,7 @@ let lightVisible = true
 // The header joins the footer at its upper edge, even when the footer grows
 // past one viewport (small phones, large text or an expanded email message).
 export function measureLayout(w, h) {
+  menuEdge = header.querySelector('nav').offsetTop + header.querySelector('nav').offsetHeight
   document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px')
   const side = Math.max(w, h)
   aura.style.setProperty('--fit-x', w / side)
@@ -49,6 +52,14 @@ addEventListener('pointermove', pointer, { passive: true })
 addEventListener('pointerdown', pointer, { passive: true })
 
 export function decorate(y, height, glow) {
+  // Only fade the copy that actually crosses the menu. The photograph and
+  // the moving light stay visible all the way to the edge of the viewport.
+  for (const section of textSections) {
+    const bounds = section.getBoundingClientRect()
+    const crossing = bounds.top < menuEdge && bounds.bottom > 0
+    section.classList.toggle('under-menu', crossing)
+    if (crossing) section.style.setProperty('--cut', menuEdge - bounds.top + 'px')
+  }
   lightVisible = glow > 0
   aura.style.opacity = glow.toFixed(3)
   aura.style.setProperty('--running', lightVisible ? 'running' : 'paused')
