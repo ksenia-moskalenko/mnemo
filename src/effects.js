@@ -63,13 +63,19 @@ export function decorate(y, height, glow, showBasket) {
   contacts.hidden = useBasket
 }
 
+// Allow a little of the text to enter the viewport before it settles.
+// On the way back up the page, keep previously read sections visible.
 const entrances = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting && !motion.matches) entry.target.classList.add('enter')
-      else if (!entry.isIntersecting) entry.target.classList.remove('enter')
+      const node = entry.target
+      if (entry.isIntersecting) node.classList.add('enter')
+      else if (entry.boundingClientRect.top > 0) node.classList.remove('enter')
     }
   },
-  { threshold: 0 },
+  { rootMargin: '0px 0px -36px 0px' },
 )
-document.querySelectorAll('[data-reveal]').forEach((node) => entrances.observe(node))
+document.querySelectorAll('[data-reveal]').forEach((node) => {
+  node.classList.add('prepared')
+  entrances.observe(node)
+})

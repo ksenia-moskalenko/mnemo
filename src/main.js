@@ -1,7 +1,7 @@
 import { setSound, setPan } from './sound.js'
-import './dialogs.js?v=3'
-import './story.js'
-import { decorate, measureLayout } from './effects.js?v=3'
+import './dialogs.js?v=4'
+import './story.js?v=4'
+import { decorate, measureLayout } from './effects.js?v=4'
 
 const $ = (selector) => document.querySelector(selector)
 const clamp = (n) => Math.max(0, Math.min(1, n))
@@ -11,6 +11,7 @@ const range = (a, b, t) => smooth(clamp((t - a) / (b - a)))
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const narrow = matchMedia('(max-aspect-ratio: 11/10)')
 const intro = $('.first'),
+  description = $('#about'),
   device = $('#device'),
   world = $('#world')
 const features = [...document.querySelectorAll('.feature')]
@@ -19,7 +20,7 @@ const viewer = $('#viewer'),
 const point = $('#point'),
   order = $('#order'),
   sound = $('#sound')
-let W, H, topProduct, roomsEnd, deviceWidth, compact
+let W, H, topAbout, topProduct, roomsEnd, deviceWidth, compact
 let scene,
   loading,
   playing = false,
@@ -43,6 +44,7 @@ function measure() {
   H = intro.clientHeight
   compact = narrow.matches
   deviceWidth = device.offsetWidth
+  topAbout = description.offsetTop
   topProduct = $('#product').offsetTop
   roomsEnd = $('#questions').offsetTop
   measureLayout(W, H)
@@ -52,6 +54,7 @@ const destinations = {
   start: () => 0,
   immersion: () => H,
   memory: () => H * 2.32,
+  about: () => topAbout + H * 0.32,
   button: () => topProduct + H * 0.15,
   screen: () => topProduct + H * 1.12,
   back: () => topProduct + H * 2.2,
@@ -217,10 +220,10 @@ function entrance(p) {
   visible($('.touch'), range(0.78, 0.98, p) * (1 - range(1.24, 1.46, p)))
   visible(device, 1 - range(2.065, 2.16, p), true)
   device.style.visibility = p > 2.17 ? 'hidden' : ''
-  const depth = range(1.96, 2.12, p) * (1 - range(3.03, 3.5, p))
+  const depth = range(1.96, 2.12, p) * (1 - range(3.02, 3.39, p))
   visible(world, depth)
   world.style.pointerEvents = depth > 0.85 ? 'auto' : 'none'
-  world.style.transform = 'scale(' + (1 - 0.1 * (1 - enter) + 0.17 * range(3.05, 3.5, p)) + ')'
+  world.style.transform = 'scale(' + (1 - 0.1 * (1 - enter) + 0.17 * range(3.03, 3.39, p)) + ')'
   const controls = range(2.02, 2.2, p) * (1 - range(3, 3.24, p))
   visible($('#controls'), controls)
   active = controls > 0.52
@@ -245,12 +248,12 @@ function product(p) {
   const a = range(0.09, 0.39, angle),
     b = range(0.91, 2.07, angle)
   const weight = [1 - a, a - b, b]
-  selected = weight.indexOf(Math.max(...weight))
-  features.forEach((el, i) => {
-    const strength = range(0.48, 0.91, weight[i])
-    visible(el, strength, true)
-    el.style.transform = 'translateY(' + (1 - strength) * 22 + 'px)'
-  })
+  const nextFeature = weight.indexOf(Math.max(...weight))
+  if (selected !== nextFeature) {
+    features[selected].inert = true
+    selected = nextFeature
+    features[selected].inert = false
+  }
   if (selected !== 2) tiltOverride = null
   const autoTilt = manualAngle !== 0 ? range(2.05, 2.56, angle) : range(1.96, 2.19, p)
   const tilt = b * (tiltOverride ?? (motion.matches ? Math.round(autoTilt) : autoTilt))
@@ -285,8 +288,12 @@ function update() {
     p = clamp(y / (3.5 * H)) * 3.5
   const part = (y - topProduct) / H
   const inWorld = entrance(p)
+  // Start the title and both columns together during the last part of the
+  // garden fade. Keep the text in place until the next scroll into the model.
+  const pastGarden = y >= topAbout - 1
+  description.classList.toggle('enter', pastGarden)
   const raised = range(-1, 0, part)
-  const darken = range(0.03, 0.79, p) * (1 - range(3.18, 3.88, y / H))
+  const darken = range(0.03, 0.79, p) * (1 - range(3.12, 3.56, y / H))
   const glow = Math.max(0, 1 - darken - raised + range(-1, 0.05, (y - roomsEnd) / H))
   decorate(y, H, glow, part > -0.45)
   visible($('header'), 1 - range(1.43, 1.98, p) + range(3.16, 3.5, p))
@@ -320,7 +327,7 @@ addEventListener('resize', measure)
 addEventListener('hashchange', () => go(location.hash.slice(1)))
 motion.addEventListener('change', measure)
 const bounds = new ResizeObserver(measure)
-for (const el of [$('main'), $('header'), $('#about'), $('#questions')]) bounds.observe(el)
+for (const el of [$('main'), $('header'), description, $('#questions')]) bounds.observe(el)
 measure()
 addEventListener('load', () => {
   measure()

@@ -4,12 +4,26 @@ const cart = $('#cart'),
 const mail = (subject, body) =>
   'mailto:mnemo@bk.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
 const photos = [...document.querySelectorAll('.gallery img')]
-let current
+const image = zoom.querySelector('img')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let current, fade
 function showPhoto(n) {
   current = (n + photos.length) % photos.length
   const photo = photos[current]
-  $('#zoom img').src = photo.src
-  $('#zoom img').alt = photo.alt
+  fade?.cancel()
+  if (zoom.open && image.currentSrc && !reduced.matches) {
+    zoom.style.backgroundImage = 'url("' + image.currentSrc + '")'
+    fade = image.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 480,
+      easing: 'cubic-bezier(0.3, 0.5, 0.2, 1)',
+    })
+  }
+  image.src = photo.src
+  image.alt = photo.alt
+}
+zoom.onclose = () => {
+  fade?.cancel()
+  zoom.style.removeProperty('background-image')
 }
 for (const modal of [cart, zoom]) {
   modal.querySelector('.close').onclick = () => modal.close()
@@ -35,10 +49,24 @@ zoom.onkeydown = (e) => {
   if (e.key === 'ArrowRight') showPhoto(current + 1)
 }
 let touch
-zoom.ontouchstart = (e) => (touch = e.touches[0].clientX)
+zoom.ontouchstart = (e) => {
+  touch = e.touches.length === 1 ? e.touches[0] : null
+}
 zoom.ontouchend = (e) => {
-  const dx = touch - e.changedTouches[0].clientX
-  if (Math.abs(dx) > 46) showPhoto(current - Math.sign(dx))
+  if (!touch) return
+  const end = e.changedTouches[0]
+  const dx = touch.clientX - end.clientX
+  const dy = touch.clientY - end.clientY
+  touch = null
+  const control = e.target.closest('button')
+  if (control && Math.hypot(dx, dy) < 12 && e.cancelable) {
+    // A browser can suppress the next synthetic click after a swipe.
+    // Handle a tap once, leaving mouse and keyboard activation native.
+    e.preventDefault()
+    control.click()
+  } else if (!control && Math.abs(dx) > Math.max(46, Math.abs(dy))) {
+    showPhoto(current + Math.sign(dx))
+  }
 }
 
 let count = 0

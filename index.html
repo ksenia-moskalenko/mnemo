@@ -10,13 +10,14 @@
   <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
   <link rel="preload" href="./assets/frame.svg" as="image">
   <link rel="preload" href="./assets/night.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./src/main.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./src/main.js?v=4"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="gallery-arrow" viewBox="0 0 48 24"><path d="M1 12h45M35 1l11 11-11 11"/></symbol>
   </svg>
   <div id="aura" aria-hidden="true">
     <div class="rays"><div class="orbit">
@@ -63,14 +64,14 @@
       </div>
     </section>
 
-    <section class="page" id="about" aria-labelledby="what">
-      <div>
-        <h2 id="what" data-reveal>МНЕМО</h2>
+    <section id="about" aria-labelledby="what">
+      <div class="page">
+        <h2 id="what">МНЕМО</h2>
         <div class="columns">
-          <p data-type>Мнемо — цифровая фоторамка, с&nbsp;которой можно снова оказаться внутри снимка, почувствовать, как на&nbsp;плечи ложится снег, и&nbsp;услышать за&nbsp;спиной знакомые шаги.</p>
+          <p>Мнемо — цифровая фоторамка, с&nbsp;которой можно снова оказаться внутри снимка, почувствовать, как на&nbsp;плечи ложится снег, и&nbsp;услышать за&nbsp;спиной знакомые шаги.</p>
           <div>
-            <p data-type>Войти в&nbsp;воспоминание могут только те, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных снимок остаётся обычной фотографией.</p>
-            <p data-type>Погружение длится ровно пять минут, и&nbsp;как только истекает последняя секунда, Мнемо возвращает вас в&nbsp;настоящее. Выйти раньше или задержаться дольше нельзя.</p>
+            <p>Войти в&nbsp;воспоминание могут только те, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных снимок остаётся обычной фотографией.</p>
+            <p>Погружение длится ровно пять минут, и&nbsp;как только истекает последняя секунда, Мнемо возвращает вас в&nbsp;настоящее. Выйти раньше или задержаться дольше нельзя.</p>
           </div>
         </div>
       </div>
@@ -124,7 +125,6 @@
             <h3>Один вечер на двоих</h3>
             <p>Вы запомнили, как в&nbsp;свете фонаря закружился снег, а&nbsp;ваш друг — как вы ловили снежинки ладонью. Возвращаясь в&nbsp;один и&nbsp;тот&nbsp;же момент, каждый замечает своё.</p>
           </div>
-          <a href="#memory" class="again">Вернуться в воспоминание <svg><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -141,7 +141,7 @@
     </section>
     <section id="questions" class="page" aria-labelledby="faq">
       <h2 id="faq" data-reveal>Вопросы</h2>
-      <div class="answers">
+      <div class="answers" data-reveal>
         <details open>
           <summary>Кто может войти в воспоминание?</summary>
           <p>Только те, кто присутствовал при съёмке, в том числе человек за камерой. Даже если вы подарите рамку другу, который тогда был в другом месте, он сможет лишь посмотреть фотографию.</p>
@@ -189,10 +189,10 @@
     </div>
   </footer>
   <dialog id="zoom" aria-label="Мнемо в интерьере">
-    <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M2 2l20 20M2 22L22 2"/></svg></button>
     <img alt="">
-    <button class="prev" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button>
-    <button class="next" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button>
+    <button class="prev" aria-label="Предыдущее фото"><svg><use href="#gallery-arrow"/></svg></button>
+    <button class="next" aria-label="Следующее фото"><svg><use href="#gallery-arrow"/></svg></button>
   </dialog>
   <dialog id="cart" aria-labelledby="cart-title">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>

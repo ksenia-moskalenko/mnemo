@@ -17,6 +17,7 @@
   --type: clamp(14px, 1.16vw, 26px);
   --copy: clamp(20px, 1.82vw, 44px);
   --title: 4.61vw;
+  --settle: cubic-bezier(0.22, 0.63, 0.22, 1);
   color-scheme: dark;
 }
 * {
@@ -393,7 +394,6 @@ header nav,
   line-height: 1.02;
 }
 .pill svg,
-.again svg,
 #hinge svg,
 .leave svg {
   width: 0.67em;
@@ -411,7 +411,6 @@ header nav,
 #tap,
 #controls,
 #world,
-.feature:not(.shutter),
 #order {
   opacity: 0;
   pointer-events: none;
@@ -519,18 +518,40 @@ footer {
   align-content: center;
   padding: 13svh var(--gut) 7svh;
 }
+/* Let the garden and the introduction share the same viewport while
+   the photo fades. The sticky page leaves room to read before the model. */
+#about {
+  position: relative;
+  margin-top: -120svh;
+}
+#about .page {
+  position: sticky;
+  top: 0;
+  padding-top: max(13svh, var(--header-height, 0px));
+}
+#about::after {
+  content: '';
+  display: block;
+  height: 64svh;
+}
+#about:not(.enter) {
+  pointer-events: none;
+}
+#about:not(.enter) :is(#what, .columns > *) {
+  opacity: 0;
+}
 .columns {
   display: grid;
   grid-template-columns: 39.5% 39%;
   gap: 11.3%;
   text-wrap: pretty;
-  font-size: var(--copy);
+  font-size: min(var(--copy), max(14px, 3.82svh));
 }
 .columns p + p {
   margin-top: 1.1em;
 }
 #what {
-  font-size: 11.52vw;
+  font-size: min(11.52vw, 21.5svh);
   line-height: 1;
   font-weight: 400;
   margin: 0 0 1.75vw -0.052em;
@@ -571,6 +592,19 @@ footer {
   position: absolute;
   width: 22.5vw;
   text-wrap: pretty;
+  transition: opacity 1s 0.1s ease;
+}
+.feature[inert] {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+/* Keep the tilt control stationary throughout the caption transition. */
+.feature :is(h2, p) {
+  transition: transform 1.4s 0.1s var(--settle);
+}
+.feature[inert] :is(h2, p) {
+  transform: translateY(-14px);
+  transition: transform 0.4s ease;
 }
 .feature h2 {
   font-size: 2.3vw;
@@ -596,14 +630,12 @@ footer {
   width: 24.5vw;
 }
 #hinge,
-.again,
 .text-link,
 .answers a {
   border-bottom: 1px solid #fffa;
   padding-bottom: 0.08em;
 }
-#hinge,
-.again {
+#hinge {
   margin-top: 1.2em;
   display: inline-flex;
   align-items: center;
@@ -693,16 +725,6 @@ footer {
 }
 .details p {
   color: #e0e1e8;
-}
-.again {
-  margin-top: 1em;
-}
-::highlight(untyped) {
-  color: transparent;
-}
-::highlight(typing) {
-  color: var(--ice);
-  background-color: #bccfff44;
 }
 #rooms h2 {
   margin: 0 0 3.4vw;
@@ -876,8 +898,7 @@ dialog::backdrop {
   background: #040509d9;
   backdrop-filter: blur(9px);
 }
-.close,
-#zoom button,
+#cart .close,
 .qty button {
   display: grid;
   place-items: center;
@@ -886,37 +907,103 @@ dialog::backdrop {
   width: 44px;
   font-size: 24px;
 }
-.close {
+#cart .close {
   position: absolute;
   top: 14px;
   right: 14px;
   background: #1011169e;
   z-index: 2;
 }
+/* Keep the image at the centre of the window, with controls entirely
+   in the surrounding space. Transparent buttons retain large hit areas. */
 #zoom {
-  width: min(90svh, 94vw, 900px);
+  --gap: clamp(16px, 3.6vw, 72px);
+  width: min(84svh, calc(100vw - 2 * var(--gap) - 160px), 920px);
+  max-height: none;
   border: 0;
-  overflow: hidden;
+  overflow: visible;
+  background: transparent center / cover no-repeat;
+}
+#zoom::backdrop {
+  background: rgba(5, 6, 9, 0.94);
+  backdrop-filter: blur(18px);
 }
 #zoom img {
   width: 100%;
   aspect-ratio: 1;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
-#zoom :is(.prev, .next) {
+#zoom button {
+  display: grid;
+  place-items: center;
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: #10111680;
+  top: calc(50% - 28px);
+  width: 60px;
+  height: 56px;
+  background: transparent;
+  color: #f6f6f8;
+  border-radius: 0;
 }
 #zoom .prev {
-  left: 14px;
+  right: calc(100% + var(--gap));
 }
-#zoom .next {
-  right: 14px;
+#zoom :is(.close, .next) {
+  left: calc(100% + var(--gap));
 }
-.prev svg {
+#zoom .close {
+  top: -12px;
+}
+#zoom svg {
+  width: 44px;
+  height: 22px;
+  stroke-width: 1.35;
+  transition: transform 0.55s var(--settle), color 0.45s;
+}
+#zoom .prev svg {
   transform: rotate(180deg);
+}
+#zoom .close svg {
+  width: 24px;
+  height: 24px;
+}
+@media (max-aspect-ratio: 1/1) {
+  #zoom {
+    width: min(91vw, calc(100svh - 176px), 920px);
+  }
+  #zoom .close {
+    top: auto;
+    bottom: calc(100% + 12px);
+    left: auto;
+    right: -2px;
+    justify-items: end;
+  }
+  #zoom :is(.prev, .next) {
+    top: calc(100% + 14px);
+  }
+  #zoom .prev {
+    left: 0;
+    right: auto;
+    justify-items: start;
+  }
+  #zoom .next {
+    right: 0;
+    left: auto;
+    justify-items: end;
+  }
+}
+@media (hover: hover) {
+  #zoom button:hover svg {
+    color: var(--ice);
+  }
+  #zoom .close:hover svg {
+    transform: rotate(90deg);
+  }
+  #zoom .prev:hover svg {
+    transform: translateX(-6px) rotate(180deg);
+  }
+  #zoom .next:hover svg {
+    transform: translateX(6px);
+  }
 }
 #cart {
   padding: clamp(20px, 4vw, 40px);
@@ -978,13 +1065,12 @@ dialog::backdrop {
     color: var(--ice);
   }
   .pill:hover,
-  .close:hover,
+  #cart .close:hover,
   #subscribe button:hover {
     color: var(--black);
     background: var(--ice);
   }
-  .pill:hover svg,
-  .again:hover svg {
+  .pill:hover svg {
     transform: translateX(3px);
   }
   .gallery button:hover img {
@@ -1071,8 +1157,8 @@ dialog::backdrop {
     padding-bottom: 10svh;
   }
   #what {
-    font-size: 21.4vw;
-    margin-bottom: 5vw;
+    font-size: min(21.4vw, 16svh);
+    margin-bottom: min(5vw, 4svh);
   }
   .columns,
   #questions {
@@ -1080,10 +1166,12 @@ dialog::backdrop {
     gap: 6vw;
   }
   .columns {
+    font-size: min(var(--copy), max(16px, 2.8svh));
     line-height: 1.22;
+    gap: min(6vw, 4svh);
   }
   .columns p + p {
-    margin-top: 6vw;
+    margin-top: min(6vw, 4svh);
   }
   .feature,
   .shutter,
@@ -1326,11 +1414,41 @@ dialog::backdrop {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Opacity settles before motion stops, so copy is readable early. */
+  #what,
+  #about .columns > *,
+  [data-reveal].prepared:not(.gallery) {
+    --drop: clamp(18px, 3svh, 34px);
+    transition: opacity 0.32s ease-out, transform 0.65s ease;
+  }
+  #what {
+    --drop: clamp(30px, 5.4svh, 68px);
+  }
+  #about:not(.enter) :is(#what, .columns > *),
+  [data-reveal].prepared:not(.enter, .gallery) {
+    opacity: 0;
+    transform: translate3d(0, calc(-1 * var(--drop)), 0);
+  }
+  #about.enter :is(#what, .columns > *),
   [data-reveal].enter:not(.gallery) {
-    animation: type-in 0.92s cubic-bezier(0.17, 0.75, 0.18, 1) both;
+    transition:
+      opacity 1.13s var(--delay, 0s) cubic-bezier(0.25, 0.52, 0.3, 1),
+      transform 1.72s var(--delay, 0s) var(--settle);
+  }
+  #about .columns > p,
+  .memory-lead p,
+  .answers {
+    --delay: 0.11s;
+  }
+  #about .columns > div {
+    --delay: 0.19s;
+  }
+  #zoom[open],
+  #zoom[open]::backdrop {
+    animation: lightbox-in 0.5s var(--settle);
   }
   .gallery.enter button {
-    animation: drop-in 1.08s cubic-bezier(0.18, 0.77, 0.22, 1) backwards;
+    animation: drop-in 1.5s var(--settle) backwards;
   }
   .gallery.enter button:nth-child(2) {
     animation-delay: 115ms;
@@ -1360,16 +1478,12 @@ dialog::backdrop {
     clip-path: inset(0);
   }
 }
-@keyframes type-in {
+@keyframes lightbox-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
-    clip-path: inset(0 0 95% 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
-    clip-path: inset(-0.3em);
   }
 }
 @media (prefers-reduced-motion: reduce) {
