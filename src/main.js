@@ -1,7 +1,7 @@
 import { setSound, setPan } from './sound.js'
-import './dialogs.js?v=4'
+import './dialogs.js?v=5'
 import './story.js?v=4'
-import { decorate, measureLayout } from './effects.js?v=4'
+import { decorate, measureLayout } from './effects.js?v=5'
 
 const $ = (selector) => document.querySelector(selector)
 const clamp = (n) => Math.max(0, Math.min(1, n))
@@ -295,7 +295,7 @@ function update() {
   const raised = range(-1, 0, part)
   const darken = range(0.03, 0.79, p) * (1 - range(3.12, 3.56, y / H))
   const glow = Math.max(0, 1 - darken - raised + range(-1, 0.05, (y - roomsEnd) / H))
-  decorate(y, H, glow, part > -0.45)
+  decorate(y, H, glow)
   visible($('header'), 1 - range(1.43, 1.98, p) + range(3.16, 3.5, p))
   $('header').inert = p > 1.7 && p < 3.34
   const pose = product(part)
@@ -322,7 +322,6 @@ function schedule() {
   if (!frame) frame = requestAnimationFrame(update)
 }
 addEventListener('scroll', schedule, { passive: true })
-addEventListener('cartchange', schedule)
 addEventListener('resize', measure)
 addEventListener('hashchange', () => go(location.hash.slice(1)))
 motion.addEventListener('change', measure)

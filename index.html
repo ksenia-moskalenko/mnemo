@@ -10,8 +10,8 @@
   <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
   <link rel="preload" href="./assets/frame.svg" as="image">
   <link rel="preload" href="./assets/night.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script type="module" src="./src/main.js?v=4"></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="module" src="./src/main.js?v=5"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,14 +34,13 @@
       <a href="#button">инструкция</a>
     </nav>
     <div class="actions">
-      <a href="#contact">контакты</a>
-      <button id="basket" aria-haspopup="dialog" hidden>корзина<span></span></button>
+      <button id="basket" aria-haspopup="dialog">корзина<span></span></button>
     </div>
   </header>
   <main>
     <section id="start" aria-labelledby="headline">
       <div class="stage first">
-        <h1 id="headline">Цифровая <br class="small">фоторамка, которая<br class="wide"> возвращает <br class="small">в&nbsp;воспоминание</h1>
+        <h1 id="headline"><span>Цифровая</span> <br class="small"><span>фоторамка, которая</span><br class="wide"> <span>возвращает</span> <br class="small"><span>в&nbsp;воспоминание</span></h1>
         <div id="device">
           <img class="casing" src="./assets/frame.svg" alt="Светлая рамка Мнемо с металлической кнопкой справа" fetchpriority="high">
           <button id="display" aria-label="Прикоснуться и войти в воспоминание">
@@ -170,7 +169,7 @@
     </section>
   </main>
   <footer id="contact">
-    <a class="wordmark" href="#start" aria-label="Мнемо, в начало">МНЕМО</a>
+    <a class="wordmark" data-reflect href="#start" aria-label="Мнемо, в начало">МНЕМО</a>
     <div class="foot-grid">
       <section>
         <h3>Оставайтесь на связи</h3>

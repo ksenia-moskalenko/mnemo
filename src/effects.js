@@ -1,8 +1,6 @@
 const aura = document.querySelector('#aura')
 const header = document.querySelector('header')
 const footer = document.querySelector('footer')
-const basket = document.querySelector('#basket')
-const contacts = document.querySelector('.actions a')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 let footerTop,
   angle = 0,
@@ -50,17 +48,17 @@ function pointer(event) {
 addEventListener('pointermove', pointer, { passive: true })
 addEventListener('pointerdown', pointer, { passive: true })
 
-export function decorate(y, height, glow, showBasket) {
+export function decorate(y, height, glow) {
   lightVisible = glow > 0
   aura.style.opacity = glow.toFixed(3)
   aura.style.setProperty('--running', lightVisible ? 'running' : 'paused')
   angle = motion.matches ? 0 : (y / height) * 11
   if (!aura.classList.contains('tracking')) aura.style.setProperty('--angle', angle + 'deg')
-  header.style.transform = 'translateY(' + Math.min(0, footerTop - y) + 'px)'
-  header.classList.toggle('docked', footerTop - y < header.offsetHeight)
-  const useBasket = showBasket || !!basket.querySelector('span').textContent
-  basket.hidden = !useBasket
-  contacts.hidden = useBasket
+  const distance = footerTop - y
+  const veil = Math.max(0, Math.min(1, distance / (height * 0.46)))
+  header.style.setProperty('--veil', (veil * veil * (3 - 2 * veil)).toFixed(3))
+  header.style.transform = 'translateY(' + Math.min(0, distance) + 'px)'
+  header.classList.toggle('docked', distance < header.offsetHeight)
 }
 
 // Allow a little of the text to enter the viewport before it settles.
@@ -75,7 +73,7 @@ const entrances = new IntersectionObserver(
   },
   { rootMargin: '0px 0px -36px 0px' },
 )
-document.querySelectorAll('[data-reveal]').forEach((node) => {
+document.querySelectorAll('[data-reveal], [data-reflect]').forEach((node) => {
   node.classList.add('prepared')
   entrances.observe(node)
 })

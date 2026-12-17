@@ -92,7 +92,6 @@ function render(quantity) {
       ' шт.',
   )
   $('#cart .mail-note').textContent = ''
-  window.dispatchEvent(new Event('cartchange'))
 }
 render(count)
 $('#basket').onclick = () => cart.showModal()
