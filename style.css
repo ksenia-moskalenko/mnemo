@@ -617,26 +617,34 @@ footer {
   opacity: 0;
 }
 .columns {
-  text-wrap: pretty;
-  align-items: start;
-  row-gap: 3.4svh;
+  text-align: center;
+  text-wrap: balance;
+  row-gap: 3.8svh;
+  text-shadow: 0 1px 12px #07081580;
 }
 .mark {
   position: relative;
 }
 #what {
-  grid-area: 1 / 1 / 2 / 6;
-  align-self: end;
-  width: min(100%, 84svh);
+  grid-column: 4 / 8;
+  justify-self: center;
+  width: min(100%, 74svh);
 }
 .columns > p {
-  grid-area: 2 / 2 / 3 / 6;
+  grid-column: 3 / 9;
+  max-width: 30em;
+  justify-self: center;
 }
 .rules {
-  grid-area: 1 / 7 / 3 / -1;
+  grid-column: 2 / 10;
   display: grid;
-  gap: clamp(2em, 7svh, 5em);
-  align-self: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 6.5svh;
+}
+.rules p {
+  max-width: 28em;
+  margin-inline: auto;
 }
 .rules h3,
 .details h3 {
@@ -1256,18 +1264,13 @@ dialog::backdrop {
     padding-bottom: 10svh;
   }
   #what {
-    grid-area: auto / 1 / auto / -1;
-    width: min(100%, 70svh);
-  }
-  .columns > p,
-  .rules {
-    grid-area: auto / 2 / auto / -1;
+    grid-column: 3 / 9;
   }
   .columns {
     row-gap: min(6vw, 3svh);
   }
   .rules {
-    gap: min(6vw, 3svh);
+    margin-top: 3svh;
   }
   .feature {
     grid-column: 1 / -1;
@@ -1359,6 +1362,10 @@ dialog::backdrop {
   #questions {
     padding-top: max(17svh, var(--header-height));
   }
+  .columns > p,
+  .rules {
+    grid-column: 1 / -1;
+  }
   #faq {
     grid-area: auto / 1 / auto / -1;
     margin-bottom: 1em;
@@ -1396,6 +1403,14 @@ dialog::backdrop {
   }
 }
 @media (max-width: 700px) and (max-aspect-ratio: 11/10) {
+  #what {
+    grid-column: 2 / 10;
+  }
+  .rules {
+    grid-template-columns: 1fr;
+    row-gap: 4svh;
+    margin-top: 2svh;
+  }
   #controls {
     row-gap: 2.6svh;
     padding-bottom: max(4svh, env(safe-area-inset-bottom));
@@ -1471,15 +1486,18 @@ dialog::backdrop {
   .story {
     row-gap: 6svh;
   }
+  .columns {
+    row-gap: 2.5svh;
+  }
   .columns > p {
-    grid-column: 1 / 6;
+    grid-column: 2 / 10;
   }
   .rules {
-    grid-column: 6 / -1;
-    gap: 4svh;
+    grid-column: 1 / -1;
+    margin-top: 2svh;
   }
   #what {
-    width: min(100%, 64svh);
+    width: min(100%, 56svh);
   }
 }
 @media (min-aspect-ratio: 2/1) {
@@ -1542,6 +1560,9 @@ dialog::backdrop {
   :root {
     --display: 6.8vw;
     --lead: 16px;
+  }
+  #about .page {
+    padding-bottom: 7svh;
   }
   #headline {
     top: calc(32% - 1.8em);
