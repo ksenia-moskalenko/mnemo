@@ -113,8 +113,7 @@ h1,
 .feature h2,
 .details h3,
 .memory-lead p,
-.columns > p,
-.rules h3,
+.columns,
 summary,
 .pill,
 #tap,
@@ -617,40 +616,28 @@ footer {
   opacity: 0;
 }
 .columns {
-  text-align: center;
-  text-wrap: balance;
-  row-gap: 3.8svh;
-  text-shadow: 0 1px 12px #07081580;
+  text-wrap: pretty;
+  row-gap: min(2.6vw, 4.5svh);
 }
 .mark {
   position: relative;
 }
 #what {
-  grid-column: 4 / 8;
-  justify-self: center;
-  width: min(100%, 74svh);
+  grid-column: 1 / 6;
+  width: min(100%, 84svh);
 }
 .columns > p {
-  grid-column: 3 / 9;
-  max-width: 30em;
-  justify-self: center;
+  grid-column: 1 / 5;
 }
 .rules {
-  grid-column: 2 / 10;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
-  margin-top: 6.5svh;
+  grid-column: 6 / 10;
 }
-.rules p {
-  max-width: 28em;
-  margin-inline: auto;
+.rules p + p {
+  margin-top: 1.1em;
 }
-.rules h3,
 .details h3 {
   margin-bottom: 0.56em;
 }
-.rules p,
 .details p {
   color: #e0e1e8;
 }
@@ -1264,13 +1251,18 @@ dialog::backdrop {
     padding-bottom: 10svh;
   }
   #what {
-    grid-column: 3 / 9;
+    grid-column: 1 / -1;
+    width: min(100%, 75svh);
+  }
+  .columns > p,
+  .rules {
+    grid-column: 1 / -1;
   }
   .columns {
     row-gap: min(6vw, 3svh);
   }
-  .rules {
-    margin-top: 3svh;
+  .rules p + p {
+    margin-top: min(6vw, 3svh);
   }
   .feature {
     grid-column: 1 / -1;
@@ -1362,10 +1354,6 @@ dialog::backdrop {
   #questions {
     padding-top: max(17svh, var(--header-height));
   }
-  .columns > p,
-  .rules {
-    grid-column: 1 / -1;
-  }
   #faq {
     grid-area: auto / 1 / auto / -1;
     margin-bottom: 1em;
@@ -1403,14 +1391,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 700px) and (max-aspect-ratio: 11/10) {
-  #what {
-    grid-column: 2 / 10;
-  }
-  .rules {
-    grid-template-columns: 1fr;
-    row-gap: 4svh;
-    margin-top: 2svh;
-  }
   #controls {
     row-gap: 2.6svh;
     padding-bottom: max(4svh, env(safe-area-inset-bottom));
@@ -1486,18 +1466,17 @@ dialog::backdrop {
   .story {
     row-gap: 6svh;
   }
-  .columns {
-    row-gap: 2.5svh;
-  }
   .columns > p {
-    grid-column: 2 / 10;
+    grid-column: 1 / 6;
   }
   .rules {
-    grid-column: 1 / -1;
-    margin-top: 2svh;
+    grid-column: 6 / -1;
+  }
+  .rules p + p {
+    margin-top: 0.6em;
   }
   #what {
-    width: min(100%, 56svh);
+    width: min(100%, 64svh);
   }
 }
 @media (min-aspect-ratio: 2/1) {
@@ -1521,7 +1500,7 @@ dialog::backdrop {
   .screen {
     top: 26%;
   }
-  .columns > p,
+  .columns,
   .memory-lead p {
     font-size: var(--body);
     line-height: 1.34;
