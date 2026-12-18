@@ -10,8 +10,8 @@
   <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
   <link rel="preload" href="./assets/frame.svg" as="image">
   <link rel="preload" href="./assets/night.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=6">
-  <script type="module" src="./src/main.js?v=6"></script>
+  <link rel="stylesheet" href="./style.css?v=7">
+  <script type="module" src="./src/main.js?v=7"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -31,7 +31,6 @@
       <a href="#immersion">погружение</a>
       <a href="#about">о продукте</a>
       <a href="#questions">вопросы</a>
-      <a href="#button">инструкция</a>
     </nav>
     <div class="actions">
       <button id="basket" aria-haspopup="dialog">корзина<span></span></button>
@@ -68,12 +67,18 @@
 
     <section id="about" aria-labelledby="what">
       <div class="page" data-clear-header>
-        <h2 id="what" class="mark"><img src="./assets/mnemo.svg" width="8278" height="1489" alt="МНЕМО"></h2>
         <div class="columns">
-          <p>Мнемо&nbsp;— цифровая фоторамка, с&nbsp;которой можно снова оказаться внутри снимка, почувствовать, как на&nbsp;плечи ложится снег, и&nbsp;услышать за&nbsp;спиной знакомые шаги.</p>
-          <div>
-            <p>Войти в&nbsp;воспоминание могут только те, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных снимок остаётся обычной фотографией.</p>
-            <p>Погружение длится ровно пять минут, и&nbsp;как только истекает последняя секунда, Мнемо возвращает вас в&nbsp;настоящее. Выйти раньше или задержаться дольше нельзя.</p>
+          <h2 id="what" class="mark"><img src="./assets/mnemo.svg" width="8278" height="1489" alt="МНЕМО"></h2>
+          <p>Цифровая фоторамка, с&nbsp;которой можно снова оказаться внутри снимка, почувствовать, как на&nbsp;плечи ложится снег, и&nbsp;услышать за&nbsp;спиной знакомые шаги.</p>
+          <div class="rules">
+            <div>
+              <h3>Только для тех, кто был рядом</h3>
+              <p>Войти в&nbsp;воспоминание могут все, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных снимок остаётся обычной фотографией.</p>
+            </div>
+            <div>
+              <h3>Ровно пять минут</h3>
+              <p>Как только истекает последняя секунда, Мнемо возвращает вас в&nbsp;настоящее. Выйти раньше или задержаться дольше нельзя.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -107,17 +112,10 @@
       </div>
       <div class="story" data-clear-header>
         <div class="memory-lead">
-          <h2 id="forever" data-reveal><span>Навсегда</span> <span>с вами</span></h2>
+          <h2 id="forever" class="split-title" data-reveal><span>Навсегда</span> <span>с вами</span></h2>
           <p data-reveal>С годами всё труднее вспомнить, во&nbsp;что вы были одеты в&nbsp;тот вечер и&nbsp;кто первым заметил снег, а&nbsp;в&nbsp;Мнемо с&nbsp;каждым возвращением эти детали становятся ярче.</p>
         </div>
         <div class="chapters" data-reveal>
-          <div class="paging">
-            <span><span id="current">01</span> <span class="total">/ 04</span></span>
-            <div>
-              <button aria-label="Предыдущая история"><svg><use href="#gallery-arrow"/></svg></button>
-              <button aria-label="Следующая история"><svg><use href="#gallery-arrow"/></svg></button>
-            </div>
-          </div>
           <div class="details" aria-live="polite" aria-atomic="true">
             <div>
               <h3>Портрет наоборот</h3>
@@ -151,47 +149,41 @@
       </div>
     </section>
     <section id="questions" class="page" data-clear-header aria-labelledby="faq">
-      <h2 id="faq" data-reveal>Вопросы</h2>
+      <h2 id="faq" class="split-title" data-reveal><span>Вопросы</span> <span>и ответы</span></h2>
       <div class="answers">
         <details name="questions" open>
-          <summary data-reveal><span class="index" aria-hidden="true">01</span>Кто может войти в&nbsp;воспоминание?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
+          <summary data-reveal>Кто может войти в&nbsp;воспоминание?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
           <div class="answer" data-reveal>
-            <div class="still"><img loading="lazy" src="./assets/night.webp" alt=""></div>
             <p>Только те, кто присутствовал при съёмке, в&nbsp;том числе человек за&nbsp;камерой. Даже если вы подарите рамку другу, который тогда был в&nbsp;другом месте, он сможет лишь посмотреть фотографию.</p>
           </div>
         </details>
         <details name="questions">
-          <summary data-reveal><span class="index" aria-hidden="true">02</span>Можно&nbsp;ли вернуться раньше?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
+          <summary data-reveal>Можно&nbsp;ли вернуться раньше?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
           <div class="answer" data-reveal>
-            <div class="still"><img loading="lazy" src="./assets/night.webp" alt=""></div>
             <p>В&nbsp;Мнемо вы проводите ровно пять минут, после чего рамка сама возвращает вас в&nbsp;настоящее. Прервать погружение или продлить его нельзя, но потом можно войти в&nbsp;тот же снимок снова.</p>
           </div>
         </details>
         <details name="questions">
-          <summary data-reveal><span class="index" aria-hidden="true">03</span>Как попробовать Мнемо на&nbsp;сайте?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
+          <summary data-reveal>Как попробовать Мнемо на&nbsp;сайте?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
           <div class="answer" data-reveal>
-            <div class="still"><img loading="lazy" src="./assets/room-2.webp" alt=""></div>
             <p>Откройте <a href="#memory">демонстрацию зимнего сада</a> и проведите пальцем по экрану или подвигайте мышью, чтобы осмотреться. Демонстрация доступна всем, и выйти из неё можно в любой момент по кнопке «Выйти», клавишей Esc или прокруткой вниз.</p>
           </div>
         </details>
         <details name="questions">
-          <summary data-reveal><span class="index" aria-hidden="true">04</span>Что сохраняет кнопка?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
+          <summary data-reveal>Что сохраняет кнопка?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
           <div class="answer" data-reveal>
-            <div class="still"><img loading="lazy" src="./assets/room-1.webp" alt=""></div>
             <p>Одно нажатие сохраняет картинку вместе со звуками и&nbsp;движением вокруг, так что при возвращении в&nbsp;сад вы снова услышите шаги за&nbsp;спиной и&nbsp;увидите падающий снег.</p>
           </div>
         </details>
         <details name="questions">
-          <summary data-reveal><span class="index" aria-hidden="true">05</span>Нужна&nbsp;ли подставка?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
+          <summary data-reveal>Нужна&nbsp;ли подставка?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
           <div class="answer" data-reveal>
-            <div class="still"><img loading="lazy" src="./assets/room-3.webp" alt=""></div>
             <p>Боковой блок с&nbsp;кнопкой служит опорой, пока вы наклоняете экран вперёд или назад. Попробуйте изменить угол на <a href="#back">3D-модели</a>.</p>
           </div>
         </details>
         <details name="questions" id="delivery">
-          <summary data-reveal><span class="index" aria-hidden="true">06</span>Можно&nbsp;ли заказать Мнемо?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
+          <summary data-reveal>Можно&nbsp;ли заказать Мнемо?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
           <div class="answer" data-reveal>
-            <div class="still"><img loading="lazy" src="./assets/room-4.webp" alt=""></div>
             <p>Мнемо&nbsp;— учебный концепт. Серийного выпуска пока нет, цена и&nbsp;сроки доставки ещё не&nbsp;определены. Можно <button class="text-link" data-cart>оставить запрос</button> по почте. Оплата не требуется.</p>
           </div>
         </details>

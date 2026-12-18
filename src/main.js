@@ -1,7 +1,7 @@
 import { setSound, setPan } from './sound.js'
 import './dialogs.js?v=5'
 import './story.js?v=4'
-import { decorate, measureLayout } from './effects.js?v=6'
+import { decorate, measureLayout } from './effects.js?v=7'
 
 const $ = (selector) => document.querySelector(selector)
 const clamp = (n) => Math.max(0, Math.min(1, n))
@@ -23,7 +23,6 @@ const point = $('#point'),
   sound = $('#sound')
 const memory = $('#always')
 const pages = [...memory.querySelectorAll('.details > div')]
-const paging = [...memory.querySelectorAll('.paging button')]
 const guide = $('.guide')
 let chapter = -1, storyStart, storyStep
 let W, H, topAbout, topProduct, roomsEnd, deviceWidth, compact
@@ -55,7 +54,7 @@ function measure() {
   const extra = Math.max(0, $('.story').offsetHeight - H)
   memory.style.setProperty('--overhang', extra + 'px')
   storyStart = memory.offsetTop + extra
-  storyStep = (memory.offsetHeight - H - extra) / (pages.length - 1)
+  storyStep = Math.max(1, (memory.offsetHeight - H - extra) / (pages.length - 1))
   roomsEnd = $('#questions').offsetTop
   measureLayout(W, H)
   update()
@@ -101,22 +100,13 @@ function travelTo(y, instant = false) {
   scrollFrame = requestAnimationFrame(move)
 }
 
-// The arrows and normal scrolling visit exactly the same four positions.
+// Keep a story visible until scrolling crosses the midpoint to the next one.
 function showChapter(y) {
   const next = Math.max(0, Math.min(pages.length - 1, Math.round((y - storyStart) / storyStep)))
   if (next === chapter) return
   chapter = next
   pages.forEach((page, i) => (page.inert = i !== chapter))
-  $('#current').textContent = String(chapter + 1).padStart(2, '0')
-  paging[0].setAttribute('aria-disabled', chapter === 0)
-  paging[1].setAttribute('aria-disabled', chapter === pages.length - 1)
 }
-paging.forEach((button, i) => {
-  button.onclick = () => {
-    if (button.getAttribute('aria-disabled') === 'true') return
-    travelTo(storyStart + storyStep * (chapter + (i ? 1 : -1)))
-  }
-})
 
 // The wide layout always has a selected answer; on phones each one folds away.
 for (const item of document.querySelectorAll('.answers details')) {

@@ -69,7 +69,6 @@ export function decorate(y, height, glow) {
   const veil = Math.max(0, Math.min(1, distance / (height * 0.46)))
   header.style.setProperty('--veil', (veil * veil * (3 - 2 * veil)).toFixed(3))
   header.style.transform = 'translateY(' + Math.min(0, distance) + 'px)'
-  header.classList.toggle('docked', distance < header.offsetHeight)
 }
 
 // Allow a little of the text to enter the viewport before it settles.
