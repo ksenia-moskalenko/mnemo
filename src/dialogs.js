@@ -69,6 +69,16 @@ zoom.ontouchend = (e) => {
   }
 }
 
+const unitPrice = 5300
+const rubles = new Intl.NumberFormat('ru-RU', {
+  style: 'currency',
+  currency: 'RUB',
+  maximumFractionDigits: 0,
+})
+for (const price of cart.querySelectorAll('[data-price]')) {
+  price.textContent = rubles.format(unitPrice)
+}
+
 let count = 0
 try {
   count = Number(localStorage.getItem('mnemo-count')) || 0
@@ -82,7 +92,8 @@ function render(quantity) {
   $('#basket span').textContent = count ? ' (' + count + ')' : ''
   $('.qty output').value = count
   $('.qty button:last-child').disabled = count >= 99
-  $('#cart .item').hidden = $('#request').hidden = !count
+  $('#total output').value = rubles.format(count * unitPrice)
+  $('#cart .item').hidden = $('#total').hidden = $('#request').hidden = !count
   $('#add').hidden = !!count
   $('#availability').textContent = count ? status : 'Корзина пуста'
   $('#request').href = mail(

@@ -1,5 +1,5 @@
 import { setSound, setPan } from './sound.js'
-import './dialogs.js?v=6'
+import './dialogs.js?v=7'
 import './story.js?v=4'
 import './portraits.js'
 import { decorate, measureLayout } from './effects.js?v=7'

@@ -10,8 +10,8 @@
   <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
   <link rel="preload" href="./assets/frame.svg" as="image">
   <link rel="preload" href="./assets/night.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=12">
-  <script type="module" src="./src/main.js?v=13"></script>
+  <link rel="stylesheet" href="./style.css?v=13">
+  <script type="module" src="./src/main.js?v=14"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -165,7 +165,7 @@
         <p class="mail-note" role="status"></p>
       </section>
       <section><h3>Контакты</h3><a href="mailto:mnemo@bk.ru">mnemo@bk.ru</a></section>
-      <section><h3>Доставка и&nbsp;оплата</h3><p>О&nbsp;цене, сроках доставки и&nbsp;способах оплаты сообщим к&nbsp;старту продаж.</p></section>
+      <section><h3>Доставка и&nbsp;оплата</h3><p>О&nbsp;сроках доставки и&nbsp;способах оплаты сообщим к&nbsp;старту продаж.</p></section>
     </div>
     <div class="foot-grid bottom">
       <p>© Мнемо, 2026</p><p><a href="#start">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
@@ -183,13 +183,15 @@
     <div class="item">
       <div class="mini"><img src="./assets/frame.svg" alt=""><img src="./assets/night.webp" alt=""></div>
       <div><h3>Мнемо</h3><p>Цифровая фоторамка</p>
+        <p class="price"><span data-price></span> за штуку</p>
         <div class="qty"><button aria-label="Убрать одну рамку">−</button><output>1</output><button aria-label="Добавить одну рамку">+</button></div>
       </div>
     </div>
+    <p id="total">Итого <output aria-label="Стоимость фоторамок"></output></p>
     <p id="availability">Продажи ещё не&nbsp;начались. Чтобы узнать о&nbsp;старте продаж, отправьте запрос по&nbsp;почте. Оплата не&nbsp;требуется.</p>
     <a id="request" class="pill">Написать о заказе <svg><use href="#arrow"/></svg></a>
     <p class="mail-note" role="status"></p>
-    <button class="text-link" id="add">Добавить Мнемо</button>
+    <button class="text-link" id="add">Добавить Мнемо за <span data-price></span></button>
   </dialog>
 </body>
 </html>

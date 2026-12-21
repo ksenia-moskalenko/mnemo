@@ -113,6 +113,7 @@ h1,
 .pill,
 #tap,
 #cart h2,
+#total,
 .item h3 {
   font-size: var(--lead);
   line-height: 1.18;
@@ -1182,6 +1183,15 @@ dialog::backdrop {
 }
 .item p {
   color: #ccc;
+}
+.item .price {
+  margin-top: 0.4em;
+  color: white;
+}
+#total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.85em;
 }
 .qty {
   margin-top: 16px;
