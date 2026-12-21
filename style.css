@@ -937,16 +937,22 @@ footer {
   aspect-ratio: 1.25;
 }
 .gallery button:nth-child(3) {
-  aspect-ratio: 0.88;
+  aspect-ratio: 2 / 3;
 }
 .gallery button:last-child {
-  aspect-ratio: 0.82;
+  aspect-ratio: 1.6;
+}
+.gallery button:nth-child(3) img {
+  object-position: 50% 16%;
+}
+.gallery button:last-child img {
+  object-position: 72% center;
 }
 @media (min-aspect-ratio: 19/10) {
   .gallery button:first-child {
     max-height: 48svh;
   }
-  .gallery button:last-child {
+  .gallery button:nth-child(3) {
     max-height: 57svh;
   }
 }
@@ -1364,6 +1370,12 @@ dialog::backdrop {
   .gallery button:nth-child(n) {
     grid-column: span 5;
     aspect-ratio: 1;
+  }
+  .gallery button:nth-child(3) {
+    aspect-ratio: 0.86;
+  }
+  .gallery button:last-child {
+    aspect-ratio: 1.42;
   }
   .gallery {
     row-gap: var(--gap);
