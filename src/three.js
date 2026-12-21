@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { displayMaterial } from './display.js'
 import { garden } from './garden.js'
 
 const mix = T.MathUtils.lerp
@@ -49,7 +50,10 @@ function studio(renderer) {
   return texture
 }
 async function instrument(renderer, point) {
-  const { scene: object } = await new GLTFLoader().loadAsync('./assets/mnemo.glb')
+  const [{ scene: object }, display] = await Promise.all([
+    new GLTFLoader().loadAsync('./assets/mnemo.glb'),
+    displayMaterial(renderer),
+  ])
   const scene = new T.Scene()
   scene.environment = studio(renderer)
   scene.environmentIntensity = 0.55
@@ -65,9 +69,9 @@ async function instrument(renderer, point) {
       hinge.add(part)
     } else root.add(part)
     if (name === 'Photograph') {
-      const map = part.material.map
-      map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
-      part.material = new T.MeshBasicMaterial({ map, side: T.DoubleSide })
+      part.material.map?.dispose()
+      part.material.dispose()
+      part.material = display
     } else {
       part.geometry = toCreasedNormals(part.geometry, Math.PI * 0.22)
       part.material = part.material.clone()
@@ -110,6 +114,8 @@ async function instrument(renderer, point) {
     // Only the four display meshes pivot on the horizontal axis through the
     // centre of the joint. The button and its support stay on the root.
     hinge.rotation.x = -0.56 * tilt
+    // The light follows the viewing angle without a continuous idle render.
+    display.uniforms.turn.value = Math.sin(yaw * 2)
     renderer.render(scene, camera)
     const spot = anchors[selected].clone()
     const parent = selected === 0 ? root : hinge
