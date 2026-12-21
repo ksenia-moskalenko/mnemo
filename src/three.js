@@ -2,6 +2,7 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { displayMaterial } from './display.js'
+import { finishRear } from './rear.js'
 import { garden } from './garden.js'
 
 const mix = T.MathUtils.lerp
@@ -73,6 +74,7 @@ async function instrument(renderer, point) {
       part.material.dispose()
       part.material = display
     } else {
+      if (name === 'Rear_housing') finishRear(part)
       part.geometry = toCreasedNormals(part.geometry, Math.PI * 0.22)
       part.material = part.material.clone()
       if (name === 'Rear_housing') {
