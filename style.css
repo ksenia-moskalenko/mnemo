@@ -108,8 +108,7 @@ h1,
   letter-spacing: -0.006em;
 }
 .feature h2,
-.details h3,
-.memory-lead p,
+.details,
 .columns,
 .pill,
 #tap,
@@ -126,8 +125,7 @@ h1,
 header,
 #controls,
 .columns,
-.memory-lead,
-.chapters,
+.story,
 .gallery,
 .foot-grid {
   display: grid;
@@ -642,41 +640,76 @@ footer {
 .explanation p {
   max-width: 21em;
 }
-.snapshot {
+/* Face centres, clockwise. All four portraits share one transparent sheet. */
+.portraits {
   grid-column: 6 / -1;
+  justify-self: center;
   position: relative;
-  aspect-ratio: 1.32;
-  max-height: 62svh;
-  width: 100%;
+  aspect-ratio: 1.18;
+  width: min(100%, 81svh);
+  isolation: isolate;
 }
-.snapshot img {
-  width: 100%;
-  height: 100%;
+.portrait,
+.viewfinder {
   position: absolute;
-  object-fit: cover;
-  object-position: 43% 76%;
-  mask-image: radial-gradient(ellipse 50% 50%, black 50%, transparent);
-}
-/* Viewfinder corners pick out the person who shared this moment. */
-.snapshot::after {
-  content: '';
-  position: absolute;
-  left: 43%;
-  top: 76%;
-  width: 23%;
+  left: var(--x);
+  top: var(--y);
   aspect-ratio: 1;
+}
+.portrait {
+  width: var(--size);
+  translate: -50% -34%;
+  cursor: crosshair;
+  background: url(./assets/portraits.webp) 0 0 / 200% 200% no-repeat;
+  mask-image: linear-gradient(black 50%, transparent 94%);
+  transform-origin: 50% 34%;
+  opacity: 0.68;
+  filter: blur(min(0.18vw, 1.3px)) saturate(0.7);
+  transition: opacity 1s ease, filter 1s ease, transform 1.5s var(--settle);
+}
+.portrait:nth-child(1) {
+  --x: 29%;
+  --y: 29%;
+  --size: 47%;
+}
+.portrait:nth-child(2) {
+  --x: 74%;
+  --y: 15%;
+  --size: 33%;
+  background-position: right top;
+}
+.portrait:nth-child(3) {
+  --x: 73%;
+  --y: 64%;
+  --size: 48%;
+  background-position: right bottom;
+  mask-image: linear-gradient(black 76%, transparent 98%);
+}
+.portrait:nth-child(4) {
+  --x: 20%;
+  --y: 76%;
+  --size: 34%;
+  background-position: left bottom;
+}
+.portrait.focused {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1.055);
+  filter: brightness(1.14);
+}
+.viewfinder {
+  pointer-events: none;
+  z-index: 2;
+  width: calc(var(--size) * 0.53);
+  height: auto;
   translate: -50% -50%;
-  background:
-    linear-gradient(currentColor 0 0) left top,
-    linear-gradient(currentColor 0 0) right top,
-    linear-gradient(currentColor 0 0) left bottom,
-    linear-gradient(currentColor 0 0) right bottom;
-  background-size: 15% 15%;
-  background-repeat: no-repeat;
-  padding: 1px;
-  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
-  mask-composite: exclude;
   color: var(--ice);
+  stroke-width: 1.35px;
+  stroke-linecap: butt;
+  transition: left 0.9s var(--settle), top 0.9s var(--settle), width 1s var(--settle);
+}
+.viewfinder path {
+  vector-effect: non-scaling-stroke;
 }
 .dial {
   grid-column: 1 / 6;
@@ -712,12 +745,6 @@ footer {
 }
 .duration .explanation {
   grid-column: 7 / -1;
-}
-.details h3 {
-  margin-bottom: 0.56em;
-}
-.details p {
-  color: #e0e1e8;
 }
 #product {
   position: relative;
@@ -812,7 +839,7 @@ footer {
 /* A single exposure stays in view as the reader moves through the story. */
 #always {
   position: relative;
-  min-height: calc(240svh + var(--overhang, 0px));
+  min-height: calc(310svh + var(--overhang, 0px));
   display: grid;
   grid-template-columns: 100%;
   background: var(--black);
@@ -851,15 +878,14 @@ footer {
     linear-gradient(90deg, var(--black) 5%, #0a0b0ecc 32%, transparent 65%),
     linear-gradient(var(--black), transparent 20% 78%, var(--black));
 }
-/* Hold the headline and portrait while the lower caption changes. */
+/* All four memories share one slot sized to the longest paragraph. */
 .story {
   position: sticky;
   top: calc(-1 * var(--overhang, 0px));
-  display: grid;
   min-height: 100svh;
   padding: max(16svh, var(--header-height)) var(--gut) 7svh;
   align-content: center;
-  row-gap: clamp(40px, 9svh, 148px);
+  row-gap: 3.4svh;
   text-wrap: pretty;
 }
 .split-title {
@@ -873,21 +899,17 @@ footer {
 .split-title span:last-child {
   grid-column: 2 / -1;
 }
-.memory-lead p {
-  grid-column: 2 / 6;
-  margin-top: 3.4svh;
-}
 .details {
   grid-column: 2 / 6;
   display: grid;
 }
-.details > div {
+.details p {
   grid-area: 1 / 1;
   transition: opacity 0.75s 0.25s ease, transform 1s 0.22s var(--settle);
 }
-.details > div[inert] {
+.details p[inert] {
   opacity: 0;
-  transform: translateY(-0.8em);
+  transform: translateY(-0.6em);
   transition: opacity 0.24s, transform 0s 0.24s;
 }
 #rooms {
@@ -1274,18 +1296,16 @@ dialog::backdrop {
   .columns > p,
   .explanation,
   .duration .explanation,
-  .snapshot,
+  .portraits,
   .dial {
     grid-column: 1 / -1;
   }
   .columns {
     row-gap: min(6vw, 3svh);
   }
-  .snapshot {
+  .portraits {
     grid-row: 1;
-    height: min(74vw, 37svh);
-    justify-self: center;
-    width: min(100%, 49svh);
+    width: min(100%, 48svh);
   }
   .dial {
     width: min(86%, 36svh);
@@ -1315,12 +1335,12 @@ dialog::backdrop {
     top: 57%;
   }
   .memory-scene::after {
-    background: linear-gradient(var(--black), #0a0b0ede 25%, #0a0b0e70 44%, transparent 55%, #0a0b0ee6 74%, var(--black));
+    background: linear-gradient(var(--black), #0a0b0ede 28%, #0a0b0e96 44%, transparent 55%, #0a0b0ee6 74%, var(--black));
   }
   .story {
     padding: max(14svh, var(--header-height)) var(--gut) 5svh;
-    align-content: space-between;
-    row-gap: 20svh;
+    align-content: start;
+    row-gap: 3svh;
   }
   .split-title {
     grid-column: 1 / -1;
@@ -1328,12 +1348,8 @@ dialog::backdrop {
   .split-title span:last-child {
     grid-column: 3 / -1;
   }
-  .memory-lead p {
-    grid-column: 1 / -1;
-    margin-top: 2svh;
-  }
   .details {
-    grid-column: 2 / -1;
+    grid-column: 1 / -1;
   }
   .gallery button:nth-child(n) {
     grid-column: span 5;
@@ -1421,7 +1437,7 @@ dialog::backdrop {
   #order {
     bottom: 3%;
   }
-  .memory-lead p {
+  .details {
     grid-column: 1 / 9;
   }
 }
@@ -1471,10 +1487,6 @@ dialog::backdrop {
   .story {
     padding-bottom: 4svh;
   }
-  .memory-lead p {
-    grid-column: 1 / 6;
-    margin-top: 2svh;
-  }
   .details {
     grid-column: 2 / 7;
   }
@@ -1484,7 +1496,7 @@ dialog::backdrop {
     top: 26%;
   }
   .columns,
-  .memory-lead p {
+  .details {
     font-size: var(--body);
     line-height: 1.34;
   }
@@ -1589,8 +1601,7 @@ dialog::backdrop {
       transform 1.72s var(--delay, 0s) var(--settle);
   }
   #about .columns > p,
-  .memory-lead p,
-  .chapters,
+  .details,
   .explanation p {
     --delay: 0.11s;
   }

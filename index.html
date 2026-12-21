@@ -10,8 +10,8 @@
   <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
   <link rel="preload" href="./assets/frame.svg" as="image">
   <link rel="preload" href="./assets/night.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=11">
-  <script type="module" src="./src/main.js?v=12"></script>
+  <link rel="stylesheet" href="./style.css?v=12">
+  <script type="module" src="./src/main.js?v=13"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -74,13 +74,19 @@
       </div>
     </section>
 
-    <section class="page columns presence" aria-labelledby="nearby" data-clear-header>
+    <section id="presence" class="page columns presence" aria-labelledby="nearby" data-clear-header>
       <div class="explanation">
         <h2 id="nearby" data-reveal>Только для тех, <br>кто был рядом</h2>
         <p data-reveal>Войти в&nbsp;воспоминание могут только те, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных это обычная фотография.</p>
       </div>
-      <div class="snapshot" data-reveal aria-hidden="true">
-        <img src="./assets/night.webp" alt="">
+      <div class="portraits" data-reveal aria-hidden="true">
+        <span class="portrait focused"></span>
+        <span class="portrait"></span>
+        <span class="portrait"></span>
+        <span class="portrait"></span>
+        <svg class="viewfinder" viewBox="0 0 100 100">
+          <path d="M18 1H1V18 M82 1H99V18 M99 82V99H82 M18 99H1V82"/>
+        </svg>
       </div>
     </section>
 
@@ -125,25 +131,12 @@
         <div class="negative"><canvas></canvas></div>
       </div>
       <div class="story" data-clear-header>
-        <div class="memory-lead">
-          <h2 id="forever" class="split-title" data-reveal><span>Навсегда</span> <span>с вами</span></h2>
-          <p data-reveal>С годами всё труднее вспомнить, кто первым заметил снег и&nbsp;как звучал смех за&nbsp;кадром. Постепенно память об&nbsp;этом вечере стирается.</p>
-        </div>
-        <div class="chapters" data-reveal>
-          <div class="details" aria-live="polite" aria-atomic="true">
-            <div>
-              <h3>Память на&nbsp;звук</h3>
-              <p>Стоит услышать, как кто-то за&nbsp;кадром зовёт вас по&nbsp;имени, и&nbsp;вы уже узнаёте голос по&nbsp;одной интонации, хотя давно забыли, о&nbsp;чём тогда говорили.</p>
-            </div>
-            <div inert>
-              <h3>За&nbsp;границей кадра</h3>
-              <p>Если обернуться, можно увидеть того, кто держал камеру, и&nbsp;наконец узнать, почему за&nbsp;секунду до&nbsp;снимка все рассмеялись.</p>
-            </div>
-            <div inert>
-              <h3>Один вечер на&nbsp;двоих</h3>
-              <p>Вы запомнили, как в&nbsp;свете фонаря закружился снег, а&nbsp;ваш друг&nbsp;— как вы ловили снежинки ладонью. Возвращаясь в&nbsp;один и&nbsp;тот&nbsp;же момент, каждый замечает своё.</p>
-            </div>
-          </div>
+        <h2 id="forever" class="split-title" data-reveal><span>Навсегда</span> <span>с вами</span></h2>
+        <div class="details" data-reveal aria-live="polite" aria-atomic="true">
+          <p>С годами всё труднее вспомнить, кто первым заметил снег и&nbsp;как звучал смех за&nbsp;кадром. Постепенно память об&nbsp;этом вечере стирается.</p>
+          <p inert>Стоит услышать, как кто-то за&nbsp;кадром зовёт вас по&nbsp;имени, и&nbsp;вы уже узнаёте голос по&nbsp;одной интонации, хотя давно забыли, о&nbsp;чём тогда говорили.</p>
+          <p inert>Если обернуться, можно увидеть того, кто держал камеру, и&nbsp;наконец узнать, почему за&nbsp;секунду до&nbsp;снимка все рассмеялись.</p>
+          <p inert>Вы запомнили, как в&nbsp;свете фонаря закружился снег, а&nbsp;ваш друг&nbsp;— как вы ловили снежинки ладонью. Возвращаясь в&nbsp;один и&nbsp;тот&nbsp;же момент, каждый замечает своё.</p>
         </div>
       </div>
     </section>

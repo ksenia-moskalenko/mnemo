@@ -1,6 +1,7 @@
 import { setSound, setPan } from './sound.js'
 import './dialogs.js?v=6'
 import './story.js?v=4'
+import './portraits.js'
 import { decorate, measureLayout } from './effects.js?v=7'
 
 const $ = (selector) => document.querySelector(selector)
@@ -21,10 +22,10 @@ const point = $('#point'),
   order = $('#order'),
   sound = $('#sound')
 const memory = $('#always')
-const pages = [...memory.querySelectorAll('.details > div')]
+const pages = [...memory.querySelectorAll('.details > p')]
 const guide = $('.guide')
 let chapter = -1, storyStart, storyStep
-let W, H, topAbout, topProduct, roomsEnd, deviceWidth, compact
+let W, H, topAbout, presenceTop, presenceBottom, topProduct, roomsEnd, deviceWidth, compact
 let scene,
   loading,
   playing = false,
@@ -49,6 +50,8 @@ function measure() {
   compact = narrow.matches
   deviceWidth = device.offsetWidth
   topAbout = description.offsetTop
+  presenceTop = $('#presence').offsetTop
+  presenceBottom = $('.duration').offsetTop
   topProduct = $('#product').offsetTop
   const extra = Math.max(0, $('.story').offsetHeight - H)
   memory.style.setProperty('--overhang', extra + 'px')
@@ -312,7 +315,9 @@ function update() {
   const raised = range(-1, 0, part)
   const darken = range(0.03, 0.79, p) * (1 - range(3.12, 3.56, y / H))
   const glow = Math.max(0, 1 - darken - raised + range(-1, 0.05, (y - roomsEnd) / H))
-  decorate(y, H, glow)
+  // Fade the rays out while the portraits fill the viewport.
+  const outside = Math.max(presenceTop - y, y + H - presenceBottom)
+  decorate(y, H, glow * range(0.05, 0.85, outside / H))
   showChapter(y)
   visible($('header'), 1 - range(1.43, 1.98, p) + range(3.16, 3.5, p))
   $('header').inert = p > 1.7 && p < 3.34
