@@ -75,7 +75,7 @@ const rubles = new Intl.NumberFormat('ru-RU', {
   currency: 'RUB',
   maximumFractionDigits: 0,
 })
-for (const price of cart.querySelectorAll('[data-price]')) {
+for (const price of document.querySelectorAll('[data-price]')) {
   price.textContent = rubles.format(unitPrice)
 }
 
