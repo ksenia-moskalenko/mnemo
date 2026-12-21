@@ -1,5 +1,5 @@
 import { setSound, setPan } from './sound.js'
-import './dialogs.js?v=5'
+import './dialogs.js?v=6'
 import './story.js?v=4'
 import { decorate, measureLayout } from './effects.js?v=7'
 
@@ -10,7 +10,6 @@ const smooth = (t) => t * t * (3 - 2 * t)
 const range = (a, b, t) => smooth(clamp((t - a) / (b - a)))
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const narrow = matchMedia('(max-aspect-ratio: 11/10)')
-const stackedFAQ = matchMedia('(max-width: 1000px), (max-aspect-ratio: 11/10)')
 const intro = $('.first'),
   description = $('#about'),
   device = $('#device'),
@@ -55,7 +54,7 @@ function measure() {
   memory.style.setProperty('--overhang', extra + 'px')
   storyStart = memory.offsetTop + extra
   storyStep = Math.max(1, (memory.offsetHeight - H - extra) / (pages.length - 1))
-  roomsEnd = $('#questions').offsetTop
+  roomsEnd = $('#contact').offsetTop
   measureLayout(W, H)
   update()
 }
@@ -63,13 +62,10 @@ const destinations = {
   start: () => 0,
   immersion: () => H,
   memory: () => H * 2.32,
-  about: () => topAbout + H * 0.32,
+  about: () => topAbout + H * 0.2,
   button: () => topProduct + H * 0.15,
   screen: () => topProduct + H * 1.12,
   back: () => topProduct + H * 2.2,
-  delivery: () => stackedFAQ.matches
-    ? $('#delivery summary').getBoundingClientRect().top + scrollY - Math.max($('header').offsetHeight, H * 0.18)
-    : $('#questions').offsetTop,
 }
 let scrollFrame = 0
 function stopScroll() {
@@ -77,7 +73,6 @@ function stopScroll() {
 }
 function go(name, instant = false) {
   const target = document.getElementById(name)
-  if (name === 'delivery') target.open = true
   if (['screen', 'button', 'back'].includes(name)) {
     manualAngle = 0
     tiltOverride = null
@@ -108,22 +103,6 @@ function showChapter(y) {
   pages.forEach((page, i) => (page.inert = i !== chapter))
 }
 
-// The wide layout always has a selected answer; on phones each one folds away.
-for (const item of document.querySelectorAll('.answers details')) {
-  item.querySelector('summary').onclick = (event) => {
-    if (!stackedFAQ.matches && item.open) event.preventDefault()
-    if (!stackedFAQ.matches || item.open) return
-    // Closing a longer answer above the new one can put the question behind the menu.
-    requestAnimationFrame(() => {
-      const box = item.getBoundingClientRect()
-      const top = $('header').offsetHeight + 8
-      if (box.top < top || box.bottom > H) travelTo(scrollY + box.top - top)
-    })
-  }
-}
-stackedFAQ.addEventListener('change', () => {
-  if (!stackedFAQ.matches && !$('.answers [open]')) $('.answers details').open = true
-})
 document.addEventListener('click', (event) => {
   const a = event.target.closest('a[href^="#"]')
   if (!a || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -327,8 +306,7 @@ function update() {
     p = clamp(y / (3.5 * H)) * 3.5
   const part = (y - topProduct) / H
   const inWorld = entrance(p)
-  // Start the title and both columns together during the last part of the
-  // garden fade. Keep the text in place until the next scroll into the model.
+  // Reveal the wordmark as the garden fades.
   const pastGarden = y >= topAbout - 1
   description.classList.toggle('enter', pastGarden)
   const raised = range(-1, 0, part)
@@ -366,7 +344,7 @@ addEventListener('resize', measure)
 addEventListener('hashchange', () => go(location.hash.slice(1)))
 motion.addEventListener('change', measure)
 const bounds = new ResizeObserver(measure)
-for (const el of [$('main'), $('header'), description, $('.story'), $('#questions')]) bounds.observe(el)
+for (const el of [$('main'), $('header'), description, $('.story'), $('#rooms')]) bounds.observe(el)
 measure()
 addEventListener('load', () => {
   measure()

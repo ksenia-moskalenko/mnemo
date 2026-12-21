@@ -98,11 +98,9 @@ $('#basket').onclick = () => cart.showModal()
 $('.qty button:first-child').onclick = () => render(count - 1)
 $('.qty button:last-child').onclick = () => render(count + 1)
 $('#add').onclick = () => render(1)
-for (const trigger of [$('#order'), $('[data-cart]')]) {
-  trigger.onclick = () => {
-    render(count || 1)
-    cart.showModal()
-  }
+$('#order').onclick = () => {
+  render(count || 1)
+  cart.showModal()
 }
 const help = 'Если почта не открылась, напишите на mnemo@bk.ru.'
 $('#request').onclick = () => ($('#cart .mail-note').textContent = help)

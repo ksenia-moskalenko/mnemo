@@ -10,8 +10,8 @@
   <link rel="preload" href="./assets/fonts/Gros-Ventre-Light.ttf" crossorigin as="font" type="font/ttf">
   <link rel="preload" href="./assets/frame.svg" as="image">
   <link rel="preload" href="./assets/night.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=10">
-  <script type="module" src="./src/main.js?v=11"></script>
+  <link rel="stylesheet" href="./style.css?v=11">
+  <script type="module" src="./src/main.js?v=12"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -30,7 +30,7 @@
     <nav aria-label="Разделы">
       <a href="#immersion">погружение</a>
       <a href="#about">о продукте</a>
-      <a href="#questions">вопросы</a>
+      <a href="#rooms">в интерьере</a>
     </nav>
     <div class="actions">
       <button id="basket" aria-haspopup="dialog">корзина<span></span></button>
@@ -70,11 +70,31 @@
         <div class="columns">
           <h2 id="what" class="mark"><img src="./assets/mnemo.svg" width="8278" height="1489" alt="МНЕМО"></h2>
           <p>Цифровая фоторамка, которая позволяет не&nbsp;просто сохранять фотографии, а&nbsp;заново переживать запечатлённые на&nbsp;них мгновения.</p>
-          <div class="rules">
-            <p>Войти в&nbsp;воспоминание могут только те, кто был рядом в&nbsp;момент съёмки, а&nbsp;для остальных снимок остаётся обычной&nbsp;фотографией.</p>
-            <p>Погружение длится ровно пять минут&nbsp;— выйти раньше или задержаться дольше нельзя.</p>
-          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="page columns presence" aria-labelledby="nearby" data-clear-header>
+      <div class="explanation">
+        <h2 id="nearby" data-reveal>Только для тех, <br>кто был рядом</h2>
+        <p data-reveal>Войти в&nbsp;воспоминание могут только те, кто присутствовал при&nbsp;съёмке, даже если они остались за&nbsp;кадром. Для остальных это обычная фотография.</p>
+      </div>
+      <div class="snapshot" data-reveal aria-hidden="true">
+        <img src="./assets/night.webp" alt="">
+      </div>
+    </section>
+
+    <section class="page columns duration" aria-labelledby="five-minutes" data-clear-header>
+      <div class="dial" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="95" pathLength="60" stroke-dasharray=".06 .94"/>
+          <circle cx="100" cy="100" r="95" pathLength="60" stroke-dasharray=".06 4.94"/>
+        </svg>
+        <span>05:00</span>
+      </div>
+      <div class="explanation">
+        <h2 id="five-minutes" data-reveal>Ровно <br>пять минут</h2>
+        <p data-reveal>Каждое погружение длится ровно пять минут, после чего Мнемо возвращает вас в&nbsp;настоящее. Выйти раньше или задержаться дольше нельзя.</p>
       </div>
     </section>
 
@@ -107,15 +127,11 @@
       <div class="story" data-clear-header>
         <div class="memory-lead">
           <h2 id="forever" class="split-title" data-reveal><span>Навсегда</span> <span>с вами</span></h2>
-          <p data-reveal>С годами всё труднее вспомнить, во&nbsp;что вы были одеты в&nbsp;тот вечер и&nbsp;кто первым заметил снег, а&nbsp;в&nbsp;Мнемо с&nbsp;каждым возвращением эти детали становятся ярче.</p>
+          <p data-reveal>С годами всё труднее вспомнить, кто первым заметил снег и&nbsp;как звучал смех за&nbsp;кадром. Постепенно память об&nbsp;этом вечере стирается.</p>
         </div>
         <div class="chapters" data-reveal>
           <div class="details" aria-live="polite" aria-atomic="true">
             <div>
-              <h3>Портрет наоборот</h3>
-              <p>В&nbsp;романе Оскара Уайльда портрет Дориана Грея старел вместо своего героя, а&nbsp;в&nbsp;Мнемо время словно идёт вспять&nbsp;— чем дальше от&nbsp;нас тот вечер, тем яснее проступают лица на&nbsp;снимке.</p>
-            </div>
-            <div inert>
               <h3>Память на&nbsp;звук</h3>
               <p>Стоит услышать, как кто-то за&nbsp;кадром зовёт вас по&nbsp;имени, и&nbsp;вы уже узнаёте голос по&nbsp;одной интонации, хотя давно забыли, о&nbsp;чём тогда говорили.</p>
             </div>
@@ -142,47 +158,6 @@
         </div>
       </div>
     </section>
-    <section id="questions" class="page" data-clear-header aria-labelledby="faq">
-      <h2 id="faq" class="split-title" data-reveal><span>Вопросы</span> <span>и ответы</span></h2>
-      <div class="answers">
-        <details name="questions" open>
-          <summary data-reveal>Кто может войти в&nbsp;воспоминание?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
-          <div class="answer" data-reveal>
-            <p>Только те, кто присутствовал при съёмке, в&nbsp;том числе человек за&nbsp;камерой. Даже если вы подарите рамку другу, который тогда был в&nbsp;другом месте, он сможет лишь посмотреть фотографию.</p>
-          </div>
-        </details>
-        <details name="questions">
-          <summary data-reveal>Можно&nbsp;ли вернуться раньше?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
-          <div class="answer" data-reveal>
-            <p>В&nbsp;Мнемо вы проводите ровно пять минут, после чего рамка сама возвращает вас в&nbsp;настоящее. Прервать погружение или продлить его нельзя, но потом можно войти в&nbsp;тот же снимок снова.</p>
-          </div>
-        </details>
-        <details name="questions">
-          <summary data-reveal>Как попробовать Мнемо на&nbsp;сайте?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
-          <div class="answer" data-reveal>
-            <p>Откройте <a href="#memory">демонстрацию зимнего сада</a> и проведите пальцем по экрану или подвигайте мышью, чтобы осмотреться. Демонстрация доступна всем, и выйти из неё можно в любой момент по кнопке «Выйти», клавишей Esc или прокруткой вниз.</p>
-          </div>
-        </details>
-        <details name="questions">
-          <summary data-reveal>Что сохраняет кнопка?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
-          <div class="answer" data-reveal>
-            <p>Одно нажатие сохраняет картинку вместе со звуками и&nbsp;движением вокруг, так что при возвращении в&nbsp;сад вы снова услышите шаги за&nbsp;спиной и&nbsp;увидите падающий снег.</p>
-          </div>
-        </details>
-        <details name="questions">
-          <summary data-reveal>Нужна&nbsp;ли подставка?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
-          <div class="answer" data-reveal>
-            <p>Боковой блок с&nbsp;кнопкой служит опорой, пока вы наклоняете экран вперёд или назад. Попробуйте изменить угол на <a href="#back">3D-модели</a>.</p>
-          </div>
-        </details>
-        <details name="questions" id="delivery">
-          <summary data-reveal>Можно&nbsp;ли заказать Мнемо?<svg aria-hidden="true"><use href="#gallery-arrow"/></svg></summary>
-          <div class="answer" data-reveal>
-            <p>Мнемо&nbsp;— учебный концепт. Серийного выпуска пока нет, цена и&nbsp;сроки доставки ещё не&nbsp;определены. Можно <button class="text-link" data-cart>оставить запрос</button> по почте. Оплата не требуется.</p>
-          </div>
-        </details>
-      </div>
-    </section>
   </main>
   <footer id="contact">
     <a class="wordmark mark" data-reflect href="#start" aria-label="Мнемо, в начало"><img src="./assets/mnemo.svg" width="8278" height="1489" alt="МНЕМО"></a>
@@ -197,10 +172,10 @@
         <p class="mail-note" role="status"></p>
       </section>
       <section><h3>Контакты</h3><a href="mailto:mnemo@bk.ru">mnemo@bk.ru</a></section>
-      <section><h3>Доставка и&nbsp;оплата</h3><a href="#delivery">Условия доставки, сроки и&nbsp;способы оплаты</a></section>
+      <section><h3>Доставка и&nbsp;оплата</h3><p>О&nbsp;цене, сроках доставки и&nbsp;способах оплаты сообщим к&nbsp;старту продаж.</p></section>
     </div>
     <div class="foot-grid bottom">
-      <p>© Мнемо, 2026</p><p>Учебный проект</p>
+      <p>© Мнемо, 2026</p><p><a href="#start">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
     </div>
   </footer>
   <dialog id="zoom" aria-label="Мнемо в интерьере">
@@ -218,7 +193,7 @@
         <div class="qty"><button aria-label="Убрать одну рамку">−</button><output>1</output><button aria-label="Добавить одну рамку">+</button></div>
       </div>
     </div>
-    <p id="availability">Мнемо — учебный проект. Чтобы узнать о&nbsp;старте продаж, отправьте запрос по&nbsp;почте. Оплата не&nbsp;требуется.</p>
+    <p id="availability">Продажи ещё не&nbsp;начались. Чтобы узнать о&nbsp;старте продаж, отправьте запрос по&nbsp;почте. Оплата не&nbsp;требуется.</p>
     <a id="request" class="pill">Написать о заказе <svg><use href="#arrow"/></svg></a>
     <p class="mail-note" role="status"></p>
     <button class="text-link" id="add">Добавить Мнемо</button>
