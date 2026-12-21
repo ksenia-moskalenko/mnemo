@@ -1029,7 +1029,9 @@ dialog::backdrop {
    in the surrounding space. Transparent buttons retain large hit areas. */
 #zoom {
   --gap: clamp(16px, 3.6vw, 72px);
-  width: min(84svh, calc(100vw - 2 * var(--gap) - 160px), 920px);
+  width: fit-content;
+  --photo-width: min(calc(100vw - 2 * var(--gap) - 160px), 1150px);
+  --photo-height: min(84svh, 1050px);
   max-height: none;
   border: 0;
   overflow: visible;
@@ -1040,8 +1042,8 @@ dialog::backdrop {
   backdrop-filter: blur(18px);
 }
 #zoom img {
-  width: 100%;
-  aspect-ratio: 1;
+  max-width: var(--photo-width);
+  max-height: var(--photo-height);
   touch-action: pan-y pinch-zoom;
 }
 #zoom button {
@@ -1079,7 +1081,8 @@ dialog::backdrop {
 }
 @media (max-aspect-ratio: 1/1) {
   #zoom {
-    width: min(91vw, calc(100svh - 176px), 920px);
+    --photo-width: min(91vw, 920px);
+    --photo-height: calc(100svh - 176px);
   }
   #zoom .close {
     top: auto;
