@@ -101,7 +101,7 @@ async function instrument(renderer, point) {
   const camera = new T.PerspectiveCamera(24, 1, 0.01, 10)
   const anchors = [
     new T.Vector3(axis, 0.069, 0.001),
-    new T.Vector3(-0.079, -0.004, 0.017),
+    new T.Vector3(-0.071, -0.032, 0.017),
     new T.Vector3(-0.075, 0.048, -0.0165),
   ]
   return function draw({ W, H, a, b, yaw, selected, compact }, tilt) {

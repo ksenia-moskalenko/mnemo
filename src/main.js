@@ -308,7 +308,7 @@ function product(p) {
   if (!scene) {
     const backup = $('.backup')
     const idx = tilted ? 3 : selected
-    const url = './assets/pose-' + idx + '.webp?v=4'
+    const url = './assets/pose-' + idx + '.webp?v=5'
     if (backup.getAttribute('src') !== url) backup.src = url
     const width = compact ? Math.min(W * 0.98, H * 0.6) : Math.min(0.6 * W, 1.02 * H)
     const x = (compact ? 0.5 : [0.455, 0.547, 0.409][selected]) * W
@@ -316,8 +316,8 @@ function product(p) {
     backup.style.width = width + 'px'
     backup.style.left = x + 'px'
     backup.style.top = y + 'px'
-    point.style.left = x + width * [0.34, -0.3, 0.232, 0.185][idx] + 'px'
-    point.style.top = y + width * [-0.285, 0.025, -0.207, -0.137][idx] + 'px'
+    point.style.left = x + width * [0.34, -0.265, 0.232, 0.185][idx] + 'px'
+    point.style.top = y + width * [-0.285, 0.15, -0.207, -0.137][idx] + 'px'
   }
   return { a, b, yaw, tilt, selected, W, H, compact }
 }
@@ -345,7 +345,7 @@ function update() {
 function init3d() {
   if (loading) return
   loading = true
-  import('../assets/three.min.js?v=4')
+  import('../assets/three.min.js?v=5')
     .then((module) => module.createScene(world, $('#viewer'), point))
     .then((app) => {
       scene = app

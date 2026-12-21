@@ -5,18 +5,29 @@ import * as T from 'three'
 export async function displayMaterial(renderer) {
   const logo = new Image()
   logo.src = './assets/mnemo.svg'
-  await logo.decode()
+  const [background] = await Promise.all([
+    new T.TextureLoader().loadAsync('./assets/display.webp'),
+    logo.decode(),
+  ])
+  background.flipY = false
+  background.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
+  const displayAspect = 141.35 / 98.45
   const mask = document.createElement('canvas')
   mask.width = 1536
   mask.height = 320
   mask.getContext('2d').drawImage(logo, 48, 30, 1440, 259)
   const ink = new T.CanvasTexture(mask)
   ink.flipY = false
-  ink.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
+  ink.anisotropy = background.anisotropy
 
   return new T.ShaderMaterial({
     uniforms: {
+      background: { value: background },
+      cropWidth: { value: displayAspect * background.image.height / background.image.width },
       ink: { value: ink },
+      // Allow for the transparent padding around the vector artwork.
+      logoWidth: { value: 0.745 * mask.width / 1440 },
+      logoAspect: { value: mask.width / mask.height / displayAspect },
       turn: { value: 0 },
     },
     vertexShader: `
@@ -28,39 +39,24 @@ export async function displayMaterial(renderer) {
     `,
     fragmentShader: `
       varying vec2 screenUV;
+      uniform sampler2D background;
+      uniform float cropWidth;
       uniform sampler2D ink;
+      uniform float logoWidth;
+      uniform float logoAspect;
       uniform float turn;
 
-      // Soft radial beams with a narrow luminous core and fine streaks.
-      float beam(vec2 p, vec2 focus) {
-        vec2 ray = normalize(focus);
-        float along = dot(p, ray);
-        float across = dot(p, vec2(-ray.y, ray.x));
-        float spread = across / max(.15, along);
-        float offset = along - length(focus);
-        float grain = 1. + .052*sin(93.*spread) + .031*sin(162.*spread + .9)
-                         + .022*sin(337.*spread + 1.7);
-        vec3 light = exp(-spread*spread*vec3(5., 30., 180.)
-                         -offset*offset*vec3(2., 5., 19.));
-        return dot(light, vec3(.32, .37, .31)) * grain * smoothstep(.05, .46, along);
-      }
-
       void main() {
-        // GLB UVs start at the upper left. Compensate for the display aspect
-        // ratio so the logo stays true to its proportions through the hinge.
-        vec2 p = (screenUV - .5) * vec2(2.872, 2.);
-        vec2 logoUV = p / vec2(1.67, .348) + .5;
+        // Use the extra width of the landscape artwork for subtle parallax.
+        // Both textures use the GLB's top-left origin and display-space RGB.
+        vec2 uv = screenUV;
+        uv.x = .5 + (uv.x - .5) * cropWidth + .04 * turn;
+        vec3 rgb = texture2D(background, uv).rgb;
+
+        vec2 logoUV = (screenUV - vec2(.49, .485)) * vec2(1., logoAspect) / logoWidth + .5;
         float mark = texture2D(ink, logoUV).a;
         // Coarser mip levels can otherwise repeat the edge of a glyph.
         if (any(greaterThan(abs(logoUV - .5), vec2(.5)))) mark = 0.;
-        vec2 q = p - vec2(.075, -.025) * turn;
-        vec3 rgb = vec3(.042, .049, .080);
-        rgb += vec3(.63, .60, .97) * beam(q, vec2(-.79, -.56 + .095*turn));
-        rgb += vec3(.79, .88, 1.) * beam(q, vec2(.93 - .17*turn, -.68));
-        rgb += vec3(.69, .80, 1.) * beam(q, vec2(-.85, .50 + .10*turn));
-        rgb += vec3(.86, .60, .81) * beam(q, vec2(.85, .47 - .09*turn));
-        rgb += vec3(.23, .20, .38) * beam(q, vec2(.56, .86));
-        // Both the palette and the logo are authored in display (sRGB) space.
         gl_FragColor = vec4(mix(rgb, vec3(1.), mark), 1.);
       }
     `,
