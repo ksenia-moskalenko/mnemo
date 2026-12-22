@@ -80,15 +80,9 @@ for (const price of document.querySelectorAll('[data-price]')) {
 }
 
 let count = 0
-try {
-  count = Number(localStorage.getItem('mnemo-count')) || 0
-} catch {}
 const status = $('#availability').textContent
 function render(quantity) {
   count = Math.min(Math.max(0, Math.round(quantity)), 99)
-  try {
-    localStorage.setItem('mnemo-count', count)
-  } catch {}
   $('#basket span').textContent = count ? ' (' + count + ')' : ''
   $('.qty output').value = count
   $('.qty button:last-child').disabled = count >= 99
