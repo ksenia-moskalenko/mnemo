@@ -1,6 +1,6 @@
 # МНЕМО · Визуальная конституция
 
-[Лендинг](https://ksenia-moskalenko.github.io/mnemo/) · [Макет в Figma](https://www.figma.com/design/os7Xp8M1dX4IjRj4xM06yr/Untitled?node-id=413-547) · [Стили сайта](https://github.com/ksenia-moskalenko/mnemo/blob/main/style.css)
+[Лендинг](https://ksenia-moskalenko.github.io/mnemo/)  [Стили сайта](https://github.com/ksenia-moskalenko/mnemo/blob/main/style.css)
 
 > **Один экран — одна мысль.** Если посетителю приходится выбирать, что читать первым, разделяем сцену на два шага.
 
