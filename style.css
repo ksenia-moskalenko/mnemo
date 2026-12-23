@@ -1017,6 +1017,10 @@ footer {
   gap: 1em;
   margin: 1em 0 0.6em;
 }
+#subscribe input::placeholder {
+  color: #727580;
+  opacity: 1;
+}
 #subscribe input,
 #subscribe button {
   background: white;
